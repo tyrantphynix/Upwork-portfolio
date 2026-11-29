@@ -266,7 +266,7 @@ export default function Navbar() {
               {/* Right-most controls: Theme Toggle + Contact button + hamburger */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexShrink: 0, pointerEvents: 'none', position: 'relative', overflow: 'visible' }}>
                 {/* Luxury Hanging Pendant Lamp Theme Toggle */}
-                <LampToggle theme={theme} onToggle={toggleTheme} />
+                <LampToggle theme={theme} onToggle={toggleTheme} isInHero={pathname === '/' && !scrolled} />
 
                 {/* Contact — hidden on mobile via CSS */}
                 <Link

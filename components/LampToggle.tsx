@@ -1,20 +1,24 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 
 interface LampToggleProps {
   theme: 'dark' | 'light';
   onToggle: () => void;
+  isInHero?: boolean;
 }
 
-export default function LampToggle({ theme, onToggle }: LampToggleProps) {
+export default function LampToggle({ theme, onToggle, isInHero = true }: LampToggleProps) {
   const isLight = theme === 'light';
   const [isPulling, setIsPulling] = useState(false);
+  const [hasPulled, setHasPulled] = useState(false);
+  const showHint = !hasPulled || isInHero;
 
   const handleClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     setIsPulling(true);
+    setHasPulled(true);
     setTimeout(() => {
       setIsPulling(false);
     }, 120);
@@ -25,6 +29,7 @@ export default function LampToggle({ theme, onToggle }: LampToggleProps) {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       setIsPulling(true);
+      setHasPulled(true);
       setTimeout(() => {
         setIsPulling(false);
       }, 120);
@@ -258,6 +263,72 @@ export default function LampToggle({ theme, onToggle }: LampToggleProps) {
           </svg>
         </div>
       </button>
+
+      {/* ── "lights on / lights off" micro-hint: always on hero; follows site-wide until first click ── */}
+      <AnimatePresence>
+        {showHint && (
+          <motion.div
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4, transition: { duration: 0.25 } }}
+            transition={{ delay: hasPulled ? 0 : 1.0, duration: 0.45, ease: 'easeOut' }}
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              top: '85px',
+              left: '36px',
+              display: 'flex',
+              alignItems: 'flex-end',
+              gap: '5px',
+              pointerEvents: 'none',
+              userSelect: 'none',
+              whiteSpace: 'nowrap',
+              zIndex: 9,
+            }}
+          >
+            {/* Delicate curved arrow pointing up-left toward the pull bead */}
+            <svg
+              width="24"
+              height="20"
+              viewBox="0 0 24 20"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              style={{
+                color: isLight ? 'rgba(13, 13, 26, 0.70)' : 'rgba(240, 240, 248, 0.76)',
+                marginBottom: '4px',
+                flexShrink: 0,
+              }}
+            >
+              <path
+                d="M22 17 C13 17, 7 12, 4 3"
+                stroke="currentColor"
+                strokeWidth="1.45"
+                strokeLinecap="round"
+                strokeDasharray="2.5 2.5"
+              />
+              <path
+                d="M1.8 6.8 L3.8 2.2 L7.8 4.8"
+                stroke="currentColor"
+                strokeWidth="1.45"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <span
+              style={{
+                fontFamily: 'var(--font-mono)',
+                fontSize: '0.72rem',
+                fontWeight: 500,
+                letterSpacing: '0.05em',
+                color: isLight ? 'rgba(13, 13, 26, 0.74)' : 'rgba(240, 240, 248, 0.80)',
+                lineHeight: 1,
+              }}
+            >
+              {isLight ? 'lights off' : 'lights on'}
+            </span>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
