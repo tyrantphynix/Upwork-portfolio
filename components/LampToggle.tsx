@@ -268,6 +268,7 @@ export default function LampToggle({ theme, onToggle, isInHero = true }: LampTog
       <AnimatePresence>
         {showHint && (
           <motion.div
+            className="lamp-pull-hint"
             initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4, transition: { duration: 0.25 } }}
@@ -288,6 +289,7 @@ export default function LampToggle({ theme, onToggle, isInHero = true }: LampTog
           >
             {/* Delicate curved arrow pointing up-left toward the pull bead */}
             <svg
+              className="lamp-pull-hint-arrow"
               width="24"
               height="20"
               viewBox="0 0 24 20"
@@ -315,6 +317,7 @@ export default function LampToggle({ theme, onToggle, isInHero = true }: LampTog
               />
             </svg>
             <span
+              className="lamp-pull-hint-text"
               style={{
                 fontFamily: 'var(--font-mono)',
                 fontSize: '0.72rem',

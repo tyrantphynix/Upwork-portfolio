@@ -549,6 +549,7 @@ export default function HomePage() {
   const [splineLoaded, setSplineLoaded] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [currentTheme, setCurrentTheme] = useState<'dark' | 'light'>('dark');
+  const [expandedHud, setExpandedHud] = useState<number | null>(null);
   const splineAppRef = useRef<Application | null>(null);
   const defaultSpotColorRef = useRef<string | null>(null);
   const defaultSpotIntensityRef = useRef<number | null>(null);
@@ -865,7 +866,7 @@ export default function HomePage() {
               className="hero-display-text"
               style={{
                 fontFamily: 'var(--font-body)',
-                fontSize: 'clamp(2.4rem, 4.4vw, 4.2rem)',
+                fontSize: 'clamp(1.85rem, 4.4vw, 4.2rem)',
                 fontWeight: 800,
                 lineHeight: 1.08,
                 letterSpacing: '-0.035em',
@@ -896,7 +897,7 @@ export default function HomePage() {
                   background: 'linear-gradient(135deg, #6B5EE4 0%, #38BDF8 60%, #FF6B6B 100%)',
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
-                  display: 'inline-block',
+                  display: 'inline',
                   pointerEvents: 'none',
                 }}
               />
@@ -908,7 +909,11 @@ export default function HomePage() {
             {/* Left Flank: System Telemetry Pills */}
             <div className="imax-telemetry-col left-flank" style={{ pointerEvents: 'none' }}>
               {/* HUD Micro-Pill 1: Security */}
-              <div className="hud-micro-pill" tabIndex={0}>
+              <div
+                className={`hud-micro-pill${expandedHud === 0 ? ' is-expanded' : ''}`}
+                tabIndex={0}
+                onClick={() => setExpandedHud(expandedHud === 0 ? null : 0)}
+              >
                 <div className="hud-micro-pill-header">
                   <div
                     style={{
@@ -951,7 +956,11 @@ export default function HomePage() {
               </div>
 
               {/* HUD Micro-Pill 2: AI Agents */}
-              <div className="hud-micro-pill" tabIndex={0}>
+              <div
+                className={`hud-micro-pill${expandedHud === 1 ? ' is-expanded' : ''}`}
+                tabIndex={0}
+                onClick={() => setExpandedHud(expandedHud === 1 ? null : 1)}
+              >
                 <div className="hud-micro-pill-header">
                   <div
                     style={{
@@ -996,11 +1005,12 @@ export default function HomePage() {
 
             {/* Center Stage: Transparent Breathing Space for 3D Robot */}
             <div
+              className="imax-robot-spacer"
               style={{
                 display: 'flex',
                 justifyContent: 'center',
                 alignItems: 'center',
-                minWidth: 'clamp(280px, 32vw, 480px)',
+                minWidth: 'clamp(260px, 32vw, 480px)',
                 minHeight: '280px',
                 pointerEvents: 'none',
               }}
@@ -1011,7 +1021,11 @@ export default function HomePage() {
             {/* Right Flank: Social Proof & Metrics */}
             <div className="imax-telemetry-col right-flank" style={{ pointerEvents: 'none' }}>
               {/* HUD Micro-Pill 3: Client Rating */}
-              <div className="hud-micro-pill" tabIndex={0}>
+              <div
+                className={`hud-micro-pill${expandedHud === 2 ? ' is-expanded' : ''}`}
+                tabIndex={0}
+                onClick={() => setExpandedHud(expandedHud === 2 ? null : 2)}
+              >
                 <div className="hud-micro-pill-header">
                   <div style={{ display: 'flex', gap: '2px', alignItems: 'center' }}>
                     <FiStar size={13} fill="#F4C430" stroke="#F4C430" />
@@ -1068,7 +1082,11 @@ export default function HomePage() {
               </div>
 
               {/* HUD Micro-Pill 4: Shipped & Experience */}
-              <div className="hud-micro-pill" tabIndex={0}>
+              <div
+                className={`hud-micro-pill${expandedHud === 3 ? ' is-expanded' : ''}`}
+                tabIndex={0}
+                onClick={() => setExpandedHud(expandedHud === 3 ? null : 3)}
+              >
                 <div className="hud-micro-pill-header">
                   <strong style={{ fontSize: '0.80rem', color: 'var(--text-primary)', fontFamily: 'var(--font-heading)' }}>
                     12+ Apps
@@ -1152,8 +1170,8 @@ export default function HomePage() {
             bottom: 0,
             left: 0,
             right: 0,
-            height: '68px',
-            background: 'linear-gradient(to bottom, transparent 0%, var(--bg-2) 60%, var(--bg-2) 100%)',
+            height: '78px',
+            background: 'linear-gradient(to bottom, transparent 0%, var(--bg-2) 45%, var(--bg-2) 100%)',
             pointerEvents: 'none',
             zIndex: 4,
           }}
