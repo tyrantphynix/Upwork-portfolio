@@ -575,13 +575,13 @@ html:not([data-theme="light"]) .imax-centered-hero .spline-hero-container iframe
 @media (max-width: 1040px) {
   .imax-stage-arena {
     grid-template-columns: 1fr;
-    gap: 8px;
+    gap: 6px;
     max-width: 520px;
-    margin: 6px auto;
+    margin: 4px auto;
   }
   .imax-robot-spacer {
     order: 1;
-    min-height: clamp(235px, 34vh, 290px) !important;
+    min-height: clamp(160px, 23svh, 235px) !important;
   }
   .imax-telemetry-col.left-flank {
     order: 2;
@@ -605,29 +605,36 @@ html:not([data-theme="light"]) .imax-centered-hero .spline-hero-container iframe
 }
 
 @media (max-width: 640px) {
+  .imax-centered-hero {
+    min-height: 100svh !important;
+  }
   .imax-centered-hero .imax-container {
-    padding-top: calc(var(--nav-height) + 12px) !important;
-    padding-bottom: 16px !important;
+    min-height: 100svh !important;
+    padding-top: calc(var(--nav-height) + 8px) !important;
+    padding-bottom: max(14px, env(safe-area-inset-bottom, 14px)) !important;
     justify-content: space-between !important;
   }
   .hero-status-chip {
     font-size: 0.58rem !important;
     padding: 4px 10px !important;
-    margin-top: 8px;
+    margin-top: 6px;
   }
   .hero-display-text {
-    font-size: clamp(1.24rem, 4.5vw, 1.8rem) !important;
-    min-height: 2.35em;
-    margin-bottom: 4px !important;
+    font-size: clamp(1.22rem, 4.5vw, 1.8rem) !important;
+    min-height: 2.3em;
+    margin-bottom: 2px !important;
   }
   .imax-telemetry-col {
     grid-template-columns: 1fr 1fr;
-    gap: 7px;
+    gap: 6px;
   }
   .hud-micro-pill {
-    padding: 8px 10px !important;
+    padding: 7px 9px !important;
     border-radius: 12px !important;
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+  .hud-micro-pill strong {
+    font-size: 0.72rem !important;
   }
   .hud-micro-details {
     display: block !important;
@@ -655,13 +662,13 @@ html:not([data-theme="light"]) .imax-centered-hero .spline-hero-container iframe
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 7px;
+    gap: 6px;
     width: 100%;
-    margin: 6px auto 0;
+    margin: 4px auto 0;
   }
   .imax-hero-ctas .btn {
-    padding: 8px 12px !important;
-    font-size: 0.74rem !important;
+    padding: 7px 11px !important;
+    font-size: 0.72rem !important;
     justify-content: center;
   }
 }

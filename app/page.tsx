@@ -729,7 +729,7 @@ export default function HomePage() {
         style={{
           position: 'relative',
           marginTop: 'calc(-1 * var(--nav-height))',
-          minHeight: '100vh',
+          minHeight: '100svh',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -816,7 +816,7 @@ export default function HomePage() {
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'space-between',
-            minHeight: 'calc(100vh - 40px)',
+            minHeight: 'calc(100svh - 24px)',
             paddingTop: 'calc(var(--nav-height) + 16px)',
             paddingBottom: '24px',
           }}
