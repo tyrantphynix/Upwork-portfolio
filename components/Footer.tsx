@@ -70,7 +70,7 @@ export default function Footer() {
                 alt="YAWD Technologies"
                 width={24}
                 height={24}
-                style={{ width: '24px', height: '24px', objectFit: 'contain', flexShrink: 0 }}
+                style={{ width: '24px', height: '24px', display: 'block', objectFit: 'contain', flexShrink: 0, transform: 'translateY(2px)' }}
               />
               <span>
                 <span

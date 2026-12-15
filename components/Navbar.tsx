@@ -225,7 +225,7 @@ export default function Navbar() {
                 alt="YAWD Technologies"
                 width={26}
                 height={26}
-                style={{ width: '26px', height: '26px', objectFit: 'contain', flexShrink: 0 }}
+                style={{ width: '26px', height: '26px', display: 'block', objectFit: 'contain', flexShrink: 0, transform: 'translateY(3px)' }}
               />
               <span style={{ display: 'inline-flex', alignItems: 'baseline' }}>
                 <span
