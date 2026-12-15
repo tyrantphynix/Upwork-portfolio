@@ -217,7 +217,7 @@ export default function AboutClient() {
                       margin: 0,
                     }}
                   >
-                    We are <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>YAWD Technologies</strong> (You Ask, We Deliver) — a software engineering &amp; AI studio founded by Chirag Rawat, bridging high-impact visual aesthetics with robust, production-grade software.
+                    We are <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>YAWD Technologies</strong> — a software engineering &amp; AI studio founded by Chirag Rawat, bridging high-impact visual aesthetics with robust, production-grade software.
                   </p>
                   <p
                     style={{
@@ -668,7 +668,7 @@ export default function AboutClient() {
                   marginBottom: '36px',
                 }}
               >
-                Looking for a full-stack developer to partner on your next product, SaaS platform, or CRM? Let&apos;s talk.
+                Looking for a software engineering partner for your next product, SaaS platform, or CRM? Let&apos;s talk.
               </p>
 
               <div

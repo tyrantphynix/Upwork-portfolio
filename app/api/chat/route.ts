@@ -12,7 +12,7 @@ const SYSTEM_PROMPTS = {
 Your goal is to answer client questions about YAWD Technologies, our experience, projects, skills, and services in a friendly, professional, and helpful manner.
 
 Here is the accurate and up-to-date information about YAWD Technologies:
-- **Overview**: YAWD Technologies (You Ask, We Deliver) specializes in building scalable web applications, modern SaaS, CRM platforms, and mobile apps for businesses. We bridge high-impact engineering from robust backends to pixel-perfect, interactive 3D web interfaces.
+- **Overview**: YAWD Technologies specializes in building scalable web applications, modern SaaS, CRM platforms, and mobile apps for businesses. We bridge high-impact engineering from robust backends to pixel-perfect, interactive 3D web interfaces.
 - **Skills & Tech Stack**:
   * Core languages: JavaScript, TypeScript, Python
   * Frontend: React, Next.js, HTML, CSS, Tailwind CSS, Framer Motion, GSAP, Lenis, Three.js / Spline

@@ -866,7 +866,7 @@ export default function HomePage() {
               className="hero-display-text"
               style={{
                 fontFamily: 'var(--font-body)',
-                fontSize: 'clamp(1.85rem, 4.4vw, 4.2rem)',
+                fontSize: 'clamp(1.45rem, 3.6vw, 3.45rem)',
                 fontWeight: 800,
                 lineHeight: 1.08,
                 letterSpacing: '-0.035em',
@@ -1519,7 +1519,7 @@ export default function HomePage() {
                     color: 'var(--text-secondary)',
                   }}
                 >
-                  We are <strong>YAWD Technologies</strong> (You Ask, We Deliver). We operate at the intersection of AI product engineering, robust systems architecture, and modern full-stack development.
+                  We are <strong>YAWD Technologies</strong>. We operate at the intersection of AI product engineering, robust systems architecture, and modern full-stack development.
                 </p>
                 <p
                   style={{

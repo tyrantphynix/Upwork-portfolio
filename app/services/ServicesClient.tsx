@@ -224,9 +224,9 @@ export default function ServicesClient() {
                     style={{
                       display: 'inline-flex',
                       alignItems: 'center',
-                      background: isActive ? '#1A1A1A' : '#FFFFFF',
+                      background: isActive ? 'var(--accent)' : 'var(--surface)',
                       color: isActive ? '#FFFFFF' : 'var(--text-secondary)',
-                      border: isActive ? '1.5px solid #1A1A1A' : '1.5px solid var(--border)',
+                      border: isActive ? '1.5px solid var(--accent)' : '1.5px solid var(--border)',
                       padding: '8px 18px',
                       borderRadius: '9999px',
                       fontSize: '0.8rem',
@@ -279,7 +279,7 @@ export default function ServicesClient() {
                         position: 'absolute',
                         top: '16px',
                         right: '16px',
-                        background: 'rgba(255, 255, 255, 0.90)',
+                        background: 'var(--surface)',
                         backdropFilter: 'blur(12px)',
                         padding: '4px 12px',
                         borderRadius: '9999px',
@@ -549,7 +549,7 @@ export default function ServicesClient() {
                   marginBottom: '36px',
                 }}
               >
-                Looking for a full-stack developer to architect your Web app, SaaS platform, or mobile app? Let&apos;s talk.
+                Looking for a software engineering partner to architect your Web app, SaaS platform, or mobile app? Let&apos;s talk.
               </p>
 
               <div

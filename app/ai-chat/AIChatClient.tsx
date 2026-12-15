@@ -132,7 +132,7 @@ const initialMessage: Message = {
   id: 'init',
   role: 'ai',
   content:
-    "👋 Hi! I'm the YAWD Technologies AI assistant (You Ask, We Deliver). I can tell you about our projects, services, tech stack, and how to get in touch. What would you like to know?",
+    "👋 Hi! I'm the YAWD Technologies AI assistant. I can tell you about our projects, services, tech stack, and how to get in touch. What would you like to know?",
   timestamp: new Date(),
 };
 

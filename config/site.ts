@@ -4,7 +4,7 @@ export const siteConfig = {
   tagline: 'You Ask, We Deliver',
   title: 'YAWD Technologies — You Ask, We Deliver',
   founder: 'Chirag Rawat',
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'help@yawdtechnologies.com',
+  email: process.env.NEXT_PUBLIC_YAWD_CONTACT_EMAIL || 'help@yawdtechnologies.com',
   phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || '+91 96435 65156',
   phoneRaw: '9643565156',
   get tel() {
