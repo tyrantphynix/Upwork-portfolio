@@ -516,7 +516,7 @@ const whyChooseMe = [
   {
     icon: FiShield,
     title: 'Security-First Engineering',
-    desc: 'Most MERN apps are vulnerable. I build (or patch) your application with a security-first mindset, closing logic gaps before hackers find them.',
+    desc: 'Most MERN apps are vulnerable. We build (or patch) your application with a security-first mindset, closing logic gaps before hackers find them.',
   },
   {
     icon: FiCpu,
@@ -533,7 +533,7 @@ const whyChooseMe = [
 const testimonials = [
   {
     quote:
-      'Chirag delivered our CRM platform ahead of schedule with exceptional quality. His full-stack expertise and attention to detail made the entire process smooth and professional.',
+      'YAWD Technologies delivered our CRM platform ahead of schedule with exceptional quality. Their full-stack expertise and attention to detail made the entire process smooth and professional.',
     name: 'Sophia Nelson',
     role: 'Client Partner',
     avatar: '/images/testimonial_person.png',
@@ -876,7 +876,7 @@ export default function HomePage() {
                 pointerEvents: 'none',
               }}
             >
-              <span style={{ pointerEvents: 'none' }}>I </span>
+              <span style={{ pointerEvents: 'none' }}>We </span>
               <TypeAnimation
                 sequence={[
                   'Build Products That Scale.',
@@ -1158,7 +1158,7 @@ export default function HomePage() {
                 pointerEvents: 'auto',
               }}
             >
-              <FiMessageSquare size={15} /> Talk to Chirag AI ⚡
+              <FiMessageSquare size={15} /> Talk to YAWD AI ⚡
             </Link>
           </div>
         </div>
@@ -1195,7 +1195,7 @@ export default function HomePage() {
               }}
             >
               <div>
-                <div className="section-label">What I Do</div>
+                <div className="section-label">What We Do</div>
                 <h2 style={{ fontFamily: 'var(--font-serif)', letterSpacing: '-0.03em' }}>
                   Popular Services
                 </h2>
@@ -1310,7 +1310,7 @@ export default function HomePage() {
                     marginBottom: '16px',
                   }}
                 >
-                  My Vision
+                  Our Vision
                 </div>
                 <h2
                   style={{
@@ -1336,8 +1336,8 @@ export default function HomePage() {
                     maxWidth: '440px',
                   }}
                 >
-                  I believe every project deserves meticulous attention to detail. From architecture design
-                  to the final pixel, I ensure every solution is crafted with precision, scalability, and
+                  We believe every project deserves meticulous attention to detail. From architecture design
+                  to the final pixel, we ensure every solution is crafted with precision, scalability, and
                   the end user in mind.
                 </p>
                 <Link
@@ -1350,7 +1350,7 @@ export default function HomePage() {
                     borderRadius: '9999px',
                   }}
                 >
-                  See My Work <FiArrowUpRight size={16} />
+                  See Our Work <FiArrowUpRight size={16} />
                 </Link>
               </div>
 
@@ -1395,7 +1395,7 @@ export default function HomePage() {
                   marginBottom: '12px',
                 }}
               >
-                Why Choose Me?
+                Why Choose Us?
               </h2>
               <p style={{ maxWidth: '500px', margin: '0 auto' }}>
                 Combining technical expertise with a passion for building products that truly matter.
@@ -1477,7 +1477,7 @@ export default function HomePage() {
                     WebkitBackgroundClip: 'text',
                     WebkitTextFillColor: 'transparent',
                   }}>
-                    I&apos;m shipping it
+                    We&apos;re shipping it
                     <br />
                     today.
                   </span>”
@@ -1519,7 +1519,7 @@ export default function HomePage() {
                     color: 'var(--text-secondary)',
                   }}
                 >
-                  I am <strong>Chirag</strong>. I operate at the intersection of AI product engineering, robust systems architecture, and modern full-stack development.
+                  We are <strong>YAWD Technologies</strong> (You Ask, We Deliver). We operate at the intersection of AI product engineering, robust systems architecture, and modern full-stack development.
                 </p>
                 <p
                   style={{
@@ -1528,7 +1528,7 @@ export default function HomePage() {
                     color: 'var(--text-secondary)',
                   }}
                 >
-                  As a <span style={{ color: 'var(--accent)', fontWeight: 700 }}>builder</span>, I ship conversational AI products—chat interfaces, task managers, and scheduling copilots. As a <span style={{ color: '#E57373', fontWeight: 700 }}>researcher</span>, I break systems to make them stronger.
+                  As <span style={{ color: 'var(--accent)', fontWeight: 700 }}>builders</span>, we ship conversational AI products—chat interfaces, task managers, and scheduling copilots. As <span style={{ color: '#E57373', fontWeight: 700 }}>researchers</span>, we break systems to make them stronger.
                 </p>
                 <p
                   style={{
@@ -1537,7 +1537,7 @@ export default function HomePage() {
                     color: 'var(--text-secondary)',
                   }}
                 >
-                  The custom AI assistant you see on this site? I built it with <strong>Gemini 2.5 Flash</strong>. That&apos;s not a demo—it&apos;s the product.
+                  The custom AI assistant you see on this site? We built it with <strong>Gemini 2.5 Flash</strong>. That&apos;s not a demo—it&apos;s the product.
                 </p>
                 <div
                   style={{
@@ -1600,7 +1600,7 @@ export default function HomePage() {
                       letterSpacing: '-0.02em',
                     }}
                   >
-                    What My
+                    What Our
                     <br />
                     Clients Say
                   </div>
@@ -1689,7 +1689,7 @@ export default function HomePage() {
               >
                 <Image
                   src="/images/cta_freelancer.png"
-                  alt="Experienced freelance developer"
+                  alt="YAWD Technologies — Software Engineering Partner"
                   fill
                   sizes="(max-width: 992px) 100vw, 480px"
                   style={{ objectFit: 'cover' }}
@@ -1708,9 +1708,9 @@ export default function HomePage() {
                     letterSpacing: '-0.03em',
                   }}
                 >
-                  Experienced
+                  Your Tech
                   <br />
-                  Freelancer
+                  Partner
                 </h2>
                 <p
                   style={{

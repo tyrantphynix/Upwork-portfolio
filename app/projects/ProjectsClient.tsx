@@ -775,7 +775,7 @@ export default function ProjectsClient() {
                   marginBottom: '36px',
                 }}
               >
-                Whether you need a full-stack platform, custom CRM, or modern web application — I deliver production-ready code built to scale.
+                Whether you need a full-stack platform, custom CRM, or modern web application — we deliver production-ready code built to scale.
               </p>
 
               <div

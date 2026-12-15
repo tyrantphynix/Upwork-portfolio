@@ -1,7 +1,18 @@
 export const siteConfig = {
-  name: 'Chirag',
-  title: 'Chirag Rawat — Full-Stack Developer',
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'chirag.rawat1000@gmail.com',
+  name: 'YAWD Technologies',
+  shortName: 'yawdtechnologies',
+  tagline: 'You Ask, We Deliver',
+  title: 'YAWD Technologies — You Ask, We Deliver',
+  founder: 'Chirag Rawat',
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'help@yawdtechnologies.com',
+  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || '+91 96435 65156',
+  phoneRaw: '9643565156',
+  get tel() {
+    return `tel:+91${this.phoneRaw}`;
+  },
+  get whatsappUrl() {
+    return `https://wa.me/91${this.phoneRaw}`;
+  },
   get mailto() {
     return `mailto:${this.email}`;
   },

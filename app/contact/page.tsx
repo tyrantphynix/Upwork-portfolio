@@ -3,7 +3,7 @@ import ContactClient from './ContactClient';
 
 export const metadata: Metadata = {
   title: 'Contact',
-  description: 'Get in touch with Chirag — chirag.rawat1000@gmail.com — for projects, freelance work, or collaborations.',
+  description: 'Get in touch with YAWD Technologies — help@yawdtechnologies.com or +91 96435 65156 — for software, web, mobile & AI projects.',
 };
 
 export default function ContactPage() {

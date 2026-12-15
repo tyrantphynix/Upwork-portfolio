@@ -3,7 +3,7 @@ import TermsClient from './TermsClient';
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
-  description: 'Legal information — terms governing the use of Chirag Rawat portfolio & services.',
+  description: 'Legal information — terms governing the use of YAWD Technologies platform & services.',
 };
 
 export default function TermsPage() {

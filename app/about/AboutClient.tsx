@@ -177,7 +177,7 @@ export default function AboutClient() {
               <div>
                 {/* Live Status Pill & Section Label */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px', flexWrap: 'wrap' }}>
-                  <div className="section-label" style={{ marginBottom: 0 }}>About Me</div>
+                  <div className="section-label" style={{ marginBottom: 0 }}>About Us</div>
                   <div className="about-status-pill">
                     <span className="about-status-dot-pulse" />
                     <span>Available for New Projects</span>
@@ -217,7 +217,7 @@ export default function AboutClient() {
                       margin: 0,
                     }}
                   >
-                    I&apos;m <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>Chirag</strong> — a Full-Stack Engineer and Web Architect bridging high-impact visual aesthetics with robust, production-grade software.
+                    We are <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>YAWD Technologies</strong> (You Ask, We Deliver) — a software engineering &amp; AI studio founded by Chirag Rawat, bridging high-impact visual aesthetics with robust, production-grade software.
                   </p>
                   <p
                     style={{
@@ -227,7 +227,7 @@ export default function AboutClient() {
                       margin: 0,
                     }}
                   >
-                    From engineering scalable <span style={{ color: 'var(--text-primary)', fontWeight: 500 }}>SaaS platforms</span> and automated <span style={{ color: 'var(--text-primary)', fontWeight: 500 }}>Twilio CRM pipelines</span> to deploying intelligent <span style={{ color: 'var(--text-primary)', fontWeight: 500 }}>AI applications</span>, I turn ambitious concepts into enduring digital products.
+                    From engineering scalable <span style={{ color: 'var(--text-primary)', fontWeight: 500 }}>SaaS platforms</span> and automated <span style={{ color: 'var(--text-primary)', fontWeight: 500 }}>Twilio CRM pipelines</span> to deploying intelligent <span style={{ color: 'var(--text-primary)', fontWeight: 500 }}>AI applications</span>, we turn ambitious concepts into enduring digital products.
                   </p>
                 </div>
 
@@ -252,7 +252,7 @@ export default function AboutClient() {
                 {/* CTAs */}
                 <div className="about-cta-row">
                   <Link href="/contact" className="btn btn-dark about-cta-primary" id="about-hire-btn">
-                    Hire Me <FiArrowRight size={16} />
+                    Hire Us <FiArrowRight size={16} />
                   </Link>
                   <Link href="/projects" className="btn btn-outline about-cta-secondary" id="about-projects-btn">
                     View Projects <FiArrowUpRight size={16} />
@@ -347,7 +347,7 @@ export default function AboutClient() {
                   letterSpacing: '-0.02em',
                 }}
               >
-                My Core Principles
+                Our Core Principles
               </h2>
             </div>
           </ScrollReveal>

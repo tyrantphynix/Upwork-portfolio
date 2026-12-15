@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
+import { FiGithub, FiLinkedin, FiMail, FiPhone } from 'react-icons/fi';
 import { FaXTwitter } from 'react-icons/fa6';
 import { siteConfig } from '@/config/site';
 
@@ -56,7 +56,7 @@ export default function Footer() {
               href="/"
               style={{
                 fontFamily: 'var(--font-mono)',
-                fontSize: '1.3rem',
+                fontSize: '1.15rem',
                 fontWeight: 700,
                 color: 'var(--text-primary)',
                 letterSpacing: '-0.03em',
@@ -64,25 +64,41 @@ export default function Footer() {
                 marginBottom: '16px',
               }}
             >
-              chirag<span style={{ color: 'var(--accent)' }}>.</span>
+              yawdtechnologies<span style={{ color: 'var(--accent)' }}>.</span>
             </Link>
-            <p style={{ fontSize: '0.875rem', maxWidth: '280px', marginBottom: '24px' }}>
-              Full-Stack Developer specializing in Web, Mobile &amp; AI-integrated applications. Building products that scale.
+            <p style={{ fontSize: '0.875rem', maxWidth: '290px', marginBottom: '20px' }}>
+              You Ask, We Deliver — Software, Web, Mobile &amp; AI engineering solutions built for modern businesses.
             </p>
-            <a
-              href={siteConfig.mailto}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                fontSize: '0.875rem',
-                color: 'var(--accent)',
-                fontFamily: 'var(--font-mono)',
-              }}
-            >
-              <FiMail size={14} />
-              <span className="footer-link-animate">{siteConfig.email}</span>
-            </a>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <a
+                href={siteConfig.mailto}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  fontSize: '0.875rem',
+                  color: 'var(--accent)',
+                  fontFamily: 'var(--font-mono)',
+                }}
+              >
+                <FiMail size={14} />
+                <span className="footer-link-animate">{siteConfig.email}</span>
+              </a>
+              <a
+                href={siteConfig.tel}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  fontSize: '0.875rem',
+                  color: 'var(--text-secondary)',
+                  fontFamily: 'var(--font-mono)',
+                }}
+              >
+                <FiPhone size={14} />
+                <span className="footer-link-animate">{siteConfig.phone}</span>
+              </a>
+            </div>
 
             {/* Socials */}
             <div style={{ display: 'flex', gap: '12px', marginTop: '20px' }}>
@@ -177,7 +193,7 @@ export default function Footer() {
           }}
         >
           <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-            © 2026 Chirag Rawat. All rights reserved.
+            © 2026 YAWD Technologies. All rights reserved.
           </p>
           <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', display: 'flex', alignItems: 'center', gap: '4px' }}>
             <span style={{ color: 'var(--accent-hover)', marginRight: '2px' }}>●</span>

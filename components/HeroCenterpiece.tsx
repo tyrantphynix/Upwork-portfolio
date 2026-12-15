@@ -304,7 +304,7 @@ export default function HeroCenterpiece({
                   textTransform: 'uppercase',
                 }}
               >
-                LIVE 3D RIG // CHIRAG
+                LIVE 3D RIG // YAWD
               </span>
             </div>
 
@@ -419,7 +419,7 @@ export default function HeroCenterpiece({
 
                 <Image
                   src={imageUrl}
-                  alt="Chirag Rawat — Interactive 3D Avatar"
+                  alt="YAWD Technologies — Interactive 3D Avatar"
                   fill
                   priority
                   sizes="(max-width: 768px) 100vw, 360px"
@@ -473,7 +473,7 @@ export default function HeroCenterpiece({
                   letterSpacing: '-0.01em',
                 }}
               >
-                Chirag Rawat
+                YAWD Technologies
               </div>
               <div
                 style={{
@@ -483,7 +483,7 @@ export default function HeroCenterpiece({
                   letterSpacing: '0.04em',
                 }}
               >
-                Senior Full-Stack &amp; AI
+                You Ask, We Deliver
               </div>
             </div>
 

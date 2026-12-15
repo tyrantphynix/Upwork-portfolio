@@ -10,21 +10,21 @@ import { siteConfig } from '@/config/site';
 
 export const metadata: Metadata = {
   title: {
-    default: 'Chirag Rawat — Full-Stack Developer',
-    template: '%s | Chirag Rawat',
+    default: 'YAWD Technologies — You Ask, We Deliver',
+    template: '%s | YAWD Technologies',
   },
   description:
-    'Full-Stack Developer specializing in Web, Mobile, and AI-integrated applications. Building high-performance SaaS, CRM platforms & modern web experiences.',
-  keywords: ['Full-Stack Developer', 'React', 'Next.js', 'React Native', 'TypeScript', 'Node.js', 'AI Integration', 'Chirag Rawat'],
-  authors: [{ name: 'Chirag Rawat', url: siteConfig.mailto }],
+    'YAWD Technologies (You Ask, We Deliver) — Full-stack software, web, mobile, and AI-integrated product engineering for modern businesses.',
+  keywords: ['YAWD Technologies', 'You Ask We Deliver', 'Software Development', 'Web Development', 'Mobile Apps', 'React', 'Next.js', 'AI Integration'],
+  authors: [{ name: 'YAWD Technologies', url: siteConfig.mailto }],
   icons: {
     icon: '/icon.svg',
     shortcut: '/icon.svg',
     apple: '/icon.svg',
   },
   openGraph: {
-    title: 'Chirag Rawat — Full-Stack Developer',
-    description: 'Building scalable web, mobile & AI applications.',
+    title: 'YAWD Technologies — You Ask, We Deliver',
+    description: 'Building scalable web, mobile & AI applications for modern businesses.',
     type: 'website',
   },
 };

@@ -3,7 +3,7 @@ import ProjectsClient from './ProjectsClient';
 
 export const metadata: Metadata = {
   title: 'Projects',
-  description: 'Portfolio projects: YAU CRM, LeakAssure, Hair Cabillo & ZeroBot — built by Chirag.',
+  description: 'Portfolio projects: YAU CRM, LeakAssure, Hair Cabillo & ZeroBot — built by YAWD Technologies.',
 };
 
 export default function ProjectsPage() {

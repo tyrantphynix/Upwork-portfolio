@@ -21,10 +21,10 @@ const sections = [
     content: (
       <>
         <p style={{ marginBottom: '14px' }}>
-          These Terms of Service (&ldquo;Terms&rdquo;) govern your access to and use of Chirag Rawat&apos;s website, software products, and freelance development services (collectively, the &ldquo;Services&rdquo;).
+          These Terms of Service (&ldquo;Terms&rdquo;) govern your access to and use of YAWD Technologies&apos; website, software products, and engineering services (collectively, the &ldquo;Services&rdquo;).
         </p>
         <p>
-          By accessing our Platform, executing a freelance project proposal, or utilizing our interactive features (such as AI Chat), you agree to be bound by these Terms and our Privacy Policy. If you do not agree to these Terms, you must immediately discontinue use of the Services.
+          By accessing our Platform, executing a project proposal, or utilizing our interactive features (such as AI Chat), you agree to be bound by these Terms and our Privacy Policy. If you do not agree to these Terms, you must immediately discontinue use of the Services.
         </p>
       </>
     ),
@@ -32,11 +32,11 @@ const sections = [
   {
     id: 'sec-02',
     num: '02',
-    title: 'Freelance Scope & Deliverables',
+    title: 'Project Scope & Deliverables',
     content: (
       <>
         <p style={{ marginBottom: '16px' }}>
-          When engaging Chirag Rawat for full-stack software development, UI/UX design, or mobile application construction, specific project deliverables and milestones are governed by a mutually agreed Statement of Work (SOW):
+          When engaging YAWD Technologies for full-stack software development, UI/UX design, or mobile application construction, specific project deliverables and milestones are governed by a mutually agreed Statement of Work (SOW):
         </p>
         <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '12px', padding: 0 }}>
           <li style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
@@ -76,7 +76,7 @@ const sections = [
           </p>
         </div>
         <p>
-          Chirag Rawat retains ownership of pre-existing core starter modules, reusable open-source utilities, and development frameworks integrated into the deliverables under MIT or permissive commercial licenses.
+          YAWD Technologies retains ownership of pre-existing core starter modules, reusable open-source utilities, and development frameworks integrated into the deliverables under MIT or permissive commercial licenses.
         </p>
       </>
     ),
@@ -88,7 +88,7 @@ const sections = [
     content: (
       <>
         <p style={{ marginBottom: '14px' }}>
-          Freelance engagements follow a transparent milestone or retainer schedule detailed in the project agreement:
+          Project engagements follow a transparent milestone or retainer schedule detailed in the project agreement:
         </p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', margin: '16px 0' }} className="payment-grid">
           <div style={{ background: 'var(--bg-3)', padding: '16px 20px', borderRadius: '14px', border: '1px solid var(--border)' }}>
@@ -110,7 +110,7 @@ const sections = [
     content: (
       <>
         <p style={{ marginBottom: '14px' }}>
-          Open-source repositories published by Chirag Rawat on GitHub are licensed under their respective repository licenses (typically MIT or Apache 2.0).
+          Open-source repositories published by YAWD Technologies on GitHub are licensed under their respective repository licenses (typically MIT or Apache 2.0).
         </p>
         <p>
           You are free to fork, modify, and distribute open-source utilities provided you maintain appropriate copyright attribution as specified in each repository license.
@@ -128,7 +128,7 @@ const sections = [
           Our services and public tools are provided on an &ldquo;as-is&rdquo; and &ldquo;as-available&rdquo; basis. While we maintain a 30-day post-launch bug fix guarantee for commercial client deliverables, we make no express warranties regarding third-party API availability or uninterrupted server hosting.
         </p>
         <p>
-          In no event shall Chirag Rawat be liable for indirect, incidental, or consequential damages arising from the use or inability to use our software products or platform.
+          In no event shall YAWD Technologies be liable for indirect, incidental, or consequential damages arising from the use or inability to use our software products or platform.
         </p>
       </>
     ),

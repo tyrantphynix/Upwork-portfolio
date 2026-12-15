@@ -208,7 +208,7 @@ export default function ServicesClient() {
                 marginBottom: '32px',
               }}
             >
-              From initial product architecture to final production deployment — I partner with clients to build fast, scalable, and visually captivating software.
+              From initial product architecture to final production deployment — we partner with businesses to build fast, scalable, and visually captivating software.
             </p>
 
             {/* Pill-styled Category Filters */}
@@ -444,7 +444,7 @@ export default function ServicesClient() {
                   letterSpacing: '-0.02em',
                 }}
               >
-                My 4-Step Engineering Process
+                Our 4-Step Engineering Process
               </h2>
             </div>
           </ScrollReveal>

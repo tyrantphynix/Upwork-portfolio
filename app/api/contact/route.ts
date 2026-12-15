@@ -34,12 +34,12 @@ export async function POST(req: NextRequest) {
     const resend = new Resend(resendApiKey);
 
     // 4. Construct Email details
-    const recipient = process.env.CONTACT_NOTIFICATION_EMAIL || 'chirag.rawat1000@gmail.com';
+    const recipient = process.env.CONTACT_NOTIFICATION_EMAIL || 'help@yawdtechnologies.com';
     const budgetLabel = pricePreference === 'budget' ? budget : 'Estimate / Suggest Price';
 
     // 5. Send Notification Email
     const { data, error } = await resend.emails.send({
-      from: 'Portfolio Contact Form <onboarding@resend.dev>', // Default sender for free plans
+      from: 'YAWD Technologies Contact <onboarding@resend.dev>', // Default sender for free plans
       to: recipient,
       subject: `New Project Inquiry from ${name}`,
       replyTo: email,
@@ -113,7 +113,7 @@ export async function POST(req: NextRequest) {
                       <table width="100%" border="0" cellspacing="0" cellpadding="0">
                         <tr>
                           <td align="center">
-                            <a href="mailto:${email}?subject=Re: Your Project Inquiry - Chirag Portfolio" style="display: inline-block; background-color: #111827; color: #FFFFFF; font-size: 14px; font-weight: 700; text-decoration: none; padding: 14px 32px; border-radius: 9999px; box-shadow: 0 4px 12px rgba(17, 24, 39, 0.15); transition: background-color 0.2s ease;">
+                            <a href="mailto:${email}?subject=Re: Your Project Inquiry - YAWD Technologies" style="display: inline-block; background-color: #111827; color: #FFFFFF; font-size: 14px; font-weight: 700; text-decoration: none; padding: 14px 32px; border-radius: 9999px; box-shadow: 0 4px 12px rgba(17, 24, 39, 0.15); transition: background-color 0.2s ease;">
                               Reply Directly
                             </a>
                           </td>
@@ -127,10 +127,10 @@ export async function POST(req: NextRequest) {
                   <tr>
                     <td style="padding: 24px 40px; background-color: #F9FAFB; border-top: 1px solid #E5E7EB; text-align: center;">
                       <p style="margin: 0 0 4px 0; font-size: 12px; color: #9CA3AF;">
-                        This email was sent automatically from your portfolio website contact portal.
+                        This email was sent automatically from the YAWD Technologies website contact portal.
                       </p>
                       <p style="margin: 0; font-size: 11px; font-weight: 600; color: #6B5EE4; letter-spacing: 0.05em; text-transform: uppercase;">
-                        Designed &amp; Built by Chirag
+                        YAWD Technologies — You Ask, We Deliver
                       </p>
                     </td>
                   </tr>

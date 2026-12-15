@@ -120,11 +120,11 @@ const parseMarkdown = (text: string): React.ReactNode => {
 };
 
 const suggestedPrompts = [
-  'What projects has Chirag built?',
+  'What projects has YAWD built?',
   'What services do you offer?',
   'Tell me about YAU CRM.',
   'What tech stack do you use?',
-  'How can I hire Chirag?',
+  'How can we hire YAWD Technologies?',
   'Tell me about LeakAssure.',
 ];
 
@@ -132,7 +132,7 @@ const initialMessage: Message = {
   id: 'init',
   role: 'ai',
   content:
-    "👋 Hi! I'm Chirag's portfolio AI assistant. I can tell you about his projects, services, tech stack, and how to get in touch. What would you like to know?",
+    "👋 Hi! I'm the YAWD Technologies AI assistant (You Ask, We Deliver). I can tell you about our projects, services, tech stack, and how to get in touch. What would you like to know?",
   timestamp: new Date(),
 };
 
@@ -795,12 +795,12 @@ export default function AIChatClient() {
             id="chat-input-message"
             name="chat-message"
             autoComplete="off"
-            aria-label="Message Chirag AI"
+            aria-label="Message YAWD AI"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
             onFocus={() => scrollToBottom('smooth', false)}
-            placeholder={`Message Chirag AI...`}
+            placeholder={`Message YAWD AI...`}
             rows={1}
             data-lenis-prevent
             style={{

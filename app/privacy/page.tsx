@@ -3,7 +3,7 @@ import PrivacyClient from './PrivacyClient';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'Data Protection & Privacy — how Chirag Rawat handles your data.',
+  description: 'Data Protection & Privacy — how YAWD Technologies handles your data.',
 };
 
 export default function PrivacyPage() {

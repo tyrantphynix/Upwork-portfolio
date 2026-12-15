@@ -208,10 +208,10 @@ export default function Navbar() {
               id="nav-logo"
               style={{
                 fontFamily: 'var(--font-body)',
-                fontSize: 'clamp(1.35rem, 2vw, 1.62rem)',
+                fontSize: 'clamp(1.05rem, 1.6vw, 1.32rem)',
                 fontWeight: 800,
                 color: 'var(--text-primary)',
-                letterSpacing: '-0.045em',
+                letterSpacing: '-0.04em',
                 lineHeight: 1,
                 display: 'inline-flex',
                 alignItems: 'baseline',
@@ -220,7 +220,7 @@ export default function Navbar() {
                 pointerEvents: 'auto',
               }}
             >
-              chirag
+              yawdtechnologies
               <span
                 style={{
                   background: 'linear-gradient(135deg, #6B5EE4 0%, #38BDF8 65%, #FF6B6B 100%)',

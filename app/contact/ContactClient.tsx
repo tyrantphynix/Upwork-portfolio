@@ -100,7 +100,7 @@ const faqs = [
   {
     icon: FiGlobe,
     q: 'What happens after I submit a project inquiry?',
-    a: 'I review all submitted requirements personally and respond within 24 hours with initial project scope estimates and a direct call booking link.',
+    a: 'We review all submitted requirements carefully and respond within 24 hours with initial project scope estimates and a discovery call booking link.',
   },
 ];
 
@@ -304,7 +304,7 @@ export default function ContactClient() {
                 color: 'var(--text-secondary)',
               }}
             >
-              Have a full-stack platform, SaaS web app, or mobile product in mind? Drop a message below — I respond to all inquiries within 24 hours.
+              Have a full-stack platform, SaaS web app, or mobile product in mind? Drop a message below — we respond to all inquiries within 24 hours.
             </p>
           </ScrollReveal>
         </div>
@@ -472,7 +472,7 @@ export default function ContactClient() {
                   </h4>
 
                   <p style={{ fontSize: '0.88rem', lineHeight: 1.65, color: 'rgba(255, 255, 255, 0.90)', margin: 0 }}>
-                    Operating in IST (UTC +5:30) · Partnering with founders &amp; teams globally across North America, Europe, and Asia-Pacific.
+                    Operating in IST (UTC +5:30) · Partnering with businesses across India and globally.
                   </p>
                 </div>
               </div>
@@ -525,7 +525,7 @@ export default function ContactClient() {
                         margin: '0 auto 32px',
                       }}
                     >
-                      Thank you for reaching out. I have received your project details and will respond to <strong>{form.email}</strong> within 24 hours.
+                      Thank you for reaching out. We have received your project details and will respond to <strong>{form.email}</strong> within 24 hours.
                     </p>
 
                     <button
@@ -839,7 +839,7 @@ export default function ContactClient() {
                         rows={5}
                         value={form.message}
                         onChange={handleChange}
-                        placeholder="Tell me about your product vision, tech stack requirements, target audience, or desired launch deadline..."
+                        placeholder="Tell us about your product vision, tech stack requirements, target audience, or desired launch deadline..."
                         style={{
                           width: '100%',
                           padding: '14px 16px',
@@ -1161,7 +1161,7 @@ export default function ContactClient() {
                   marginBottom: '36px',
                 }}
               >
-                Skip the message form and email me directly to schedule a 1-on-1 technical discovery call.
+                Skip the message form and reach out directly to schedule a technical discovery call.
               </p>
 
               <div
@@ -1186,6 +1186,18 @@ export default function ContactClient() {
                 >
                   <FiMail size={16} />
                   {siteConfig.email}
+                </a>
+
+                <a
+                  href={siteConfig.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline-light"
+                  style={{
+                    padding: '12px 28px',
+                  }}
+                >
+                  WhatsApp: {siteConfig.phone}
                 </a>
 
                 <Link

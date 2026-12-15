@@ -22,7 +22,7 @@ const sections = [
     content: (
       <>
         <p style={{ marginBottom: '14px' }}>
-          Chirag Rawat (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) respects your personal privacy and is committed to protecting your data through strict adherence to this Privacy Policy. This document outlines the types of information collected when you access our website (the &ldquo;Platform&rdquo;), engage with interactive services (such as AI Chat or Project Inquiries), and how we manage, protect, and process that information.
+          YAWD Technologies (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) respects your personal privacy and is committed to protecting your data through strict adherence to this Privacy Policy. This document outlines the types of information collected when you access our website (the &ldquo;Platform&rdquo;), engage with interactive services (such as AI Chat or Project Inquiries), and how we manage, protect, and process that information.
         </p>
         <p>
           By accessing or utilizing our Platform, you acknowledge the terms outlined in this Privacy Policy. If you do not agree with our policies, please refrain from using our services.
@@ -37,7 +37,7 @@ const sections = [
     content: (
       <>
         <p style={{ marginBottom: '16px' }}>
-          We collect several categories of information to provide seamless freelance services, software products, and platform functionality:
+          We collect several categories of information to provide seamless software engineering services, digital products, and platform functionality:
         </p>
         <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '12px', padding: 0 }}>
           <li style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>

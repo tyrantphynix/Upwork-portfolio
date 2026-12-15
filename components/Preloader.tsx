@@ -9,7 +9,7 @@ export default function Preloader() {
 
   useEffect(() => {
     // Check if user already saw the preloader in this session
-    if (typeof window !== 'undefined' && sessionStorage.getItem('chirag_portfolio_preloaded')) {
+    if (typeof window !== 'undefined' && sessionStorage.getItem('yawd_portfolio_preloaded')) {
       setLoading(false);
       return;
     }
@@ -41,7 +41,7 @@ export default function Preloader() {
   useEffect(() => {
     if (progress >= 100) {
       try {
-        sessionStorage.setItem('chirag_portfolio_preloaded', 'true');
+        sessionStorage.setItem('yawd_portfolio_preloaded', 'true');
       } catch (e) {}
 
       const exitTimer = setTimeout(() => {
@@ -119,9 +119,9 @@ export default function Preloader() {
               }}
             />
 
-            {/* Continuous Ribbon "C" Path - Bound to Progress */}
+            {/* Continuous "Y" Path - Bound to Progress */}
             <path
-              d="M66 32 C58 24, 46 24, 38 32 C30 40, 30 60, 38 68 C46 76, 58 76, 66 68"
+              d="M34 30 L50 52 L66 30 M50 52 L50 74"
               stroke="#FFFFFF"
               strokeWidth="6"
               strokeLinecap="round"
@@ -185,7 +185,7 @@ export default function Preloader() {
               boxShadow: '0 0 6px rgba(249, 115, 22, 0.8)',
             }}
           />
-          <span>Designed &amp; Built by Chirag</span>
+          <span>YAWD Technologies — You Ask, We Deliver</span>
         </div>
       </div>
 
