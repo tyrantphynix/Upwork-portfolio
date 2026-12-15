@@ -18,9 +18,9 @@ export const metadata: Metadata = {
   keywords: ['YAWD Technologies', 'You Ask We Deliver', 'Software Development', 'Web Development', 'Mobile Apps', 'React', 'Next.js', 'AI Integration'],
   authors: [{ name: 'YAWD Technologies', url: siteConfig.mailto }],
   icons: {
-    icon: '/icon.svg',
-    shortcut: '/icon.svg',
-    apple: '/icon.svg',
+    icon: '/images/yawd-logo.png',
+    shortcut: '/images/yawd-logo.png',
+    apple: '/images/yawd-logo.png',
   },
   openGraph: {
     title: 'YAWD Technologies — You Ask, We Deliver',

@@ -14,7 +14,6 @@ const footerLinks = {
     { href: '/projects', label: 'Projects' },
     { href: '/services', label: 'Services' },
     { href: '/ai-chat', label: 'AI Chat' },
-    { href: '/contribute', label: 'Contribute' },
     { href: '/contact', label: 'Contact' },
   ],
   Projects: [
@@ -56,15 +55,36 @@ export default function Footer() {
               href="/"
               style={{
                 fontFamily: 'var(--font-mono)',
-                fontSize: '1.15rem',
+                fontSize: '1.12rem',
                 fontWeight: 700,
                 color: 'var(--text-primary)',
                 letterSpacing: '-0.03em',
-                display: 'inline-block',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
                 marginBottom: '16px',
               }}
             >
-              yawdtechnologies<span style={{ color: 'var(--accent)' }}>.</span>
+              <img
+                src="/images/yawd-logo.png"
+                alt="YAWD Technologies"
+                width={24}
+                height={24}
+                style={{ width: '24px', height: '24px', objectFit: 'contain', flexShrink: 0 }}
+              />
+              <span>
+                <span
+                  style={{
+                    background: 'linear-gradient(135deg, #00B4FF 0%, #10E59A 100%)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                  }}
+                >
+                  yawd
+                </span>
+                <span style={{ color: 'var(--text-primary)' }}>technologies</span>
+                <span style={{ color: '#10E59A' }}>.</span>
+              </span>
             </Link>
             <p style={{ fontSize: '0.875rem', maxWidth: '290px', marginBottom: '20px' }}>
               You Ask, We Deliver — Software, Web, Mobile &amp; AI engineering solutions built for modern businesses.

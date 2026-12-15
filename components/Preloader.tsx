@@ -95,45 +95,45 @@ export default function Preloader() {
           transition: 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)',
         }}
       >
-        {/* Custom Ribbon C Monogram */}
-        <div style={{ position: 'relative', width: '90px', height: '90px' }}>
+        {/* YAWD Logo Monogram */}
+        <div style={{ position: 'relative', width: '96px', height: '96px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <svg
-            width="90"
-            height="90"
+            width="96"
+            height="96"
             viewBox="0 0 100 100"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
+            style={{ position: 'absolute', inset: 0 }}
           >
             {/* Spinning decorative outer dashed ring */}
             <circle
               cx="50"
               cy="50"
-              r="44"
+              r="46"
               stroke="#FFFFFF"
               strokeWidth="0.75"
               strokeDasharray="4 8"
-              opacity="0.15"
+              opacity="0.18"
               style={{
                 transformOrigin: 'center',
                 animation: 'preloaderSpin 25s linear infinite',
               }}
             />
-
-            {/* Continuous "Y" Path - Bound to Progress */}
-            <path
-              d="M34 30 L50 52 L66 30 M50 52 L50 74"
-              stroke="#FFFFFF"
-              strokeWidth="6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              pathLength={100}
-              style={{
-                strokeDasharray: 100,
-                strokeDashoffset: 100 - progress,
-                transition: 'stroke-dashoffset 0.15s ease-out',
-              }}
-            />
           </svg>
+          <img
+            src="/images/yawd-logo.png"
+            alt="YAWD Technologies"
+            width={54}
+            height={54}
+            style={{
+              width: '54px',
+              height: '54px',
+              objectFit: 'contain',
+              opacity: 0.4 + (progress / 100) * 0.6,
+              transform: `scale(${0.92 + (progress / 100) * 0.08})`,
+              transition: 'opacity 0.15s ease-out, transform 0.15s ease-out',
+            }}
+          />
         </div>
 
         {/* Linear Loading Progress Bar */}

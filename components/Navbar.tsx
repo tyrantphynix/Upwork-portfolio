@@ -14,7 +14,6 @@ const links = [
   { href: '/projects', label: 'Projects' },
   { href: '/services', label: 'Services' },
   { href: '/ai-chat', label: 'AI Chat' },
-  { href: '/contribute', label: 'Contribute' },
 ];
 
 export default function Navbar() {
@@ -208,28 +207,47 @@ export default function Navbar() {
               id="nav-logo"
               style={{
                 fontFamily: 'var(--font-body)',
-                fontSize: 'clamp(1.05rem, 1.6vw, 1.32rem)',
+                fontSize: 'clamp(1.05rem, 1.55vw, 1.3rem)',
                 fontWeight: 800,
                 color: 'var(--text-primary)',
                 letterSpacing: '-0.04em',
                 lineHeight: 1,
                 display: 'inline-flex',
-                alignItems: 'baseline',
+                alignItems: 'center',
+                gap: '8px',
                 flexShrink: 0,
                 textDecoration: 'none',
                 pointerEvents: 'auto',
               }}
             >
-              yawdtechnologies
-              <span
-                style={{
-                  background: 'linear-gradient(135deg, #6B5EE4 0%, #38BDF8 65%, #FF6B6B 100%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  marginLeft: '1px',
-                }}
-              >
-                .
+              <img
+                src="/images/yawd-logo.png"
+                alt="YAWD Technologies"
+                width={26}
+                height={26}
+                style={{ width: '26px', height: '26px', objectFit: 'contain', flexShrink: 0 }}
+              />
+              <span style={{ display: 'inline-flex', alignItems: 'baseline' }}>
+                <span
+                  style={{
+                    background: 'linear-gradient(135deg, #00B4FF 0%, #10E59A 100%)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                  }}
+                >
+                  yawd
+                </span>
+                <span style={{ color: 'var(--text-primary)' }}>technologies</span>
+                <span
+                  style={{
+                    background: 'linear-gradient(135deg, #00B4FF 0%, #10E59A 100%)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                    marginLeft: '1px',
+                  }}
+                >
+                  .
+                </span>
               </span>
             </Link>
 
