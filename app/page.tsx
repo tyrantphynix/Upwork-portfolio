@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { Component, useEffect, useRef, useState, type ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
@@ -36,6 +36,29 @@ gsap.registerPlugin(ScrollTrigger);
 const Spline = dynamic(() => import('@splinetool/react-spline'), {
   ssr: false,
 });
+
+class SplineErrorBoundary extends Component<
+  { children: ReactNode },
+  { hasError: boolean }
+> {
+  constructor(props: { children: ReactNode }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error: Error) {
+    console.warn('Spline 3D scene failed to load:', error.message);
+  }
+
+  render() {
+    if (this.state.hasError) return null;
+    return this.props.children;
+  }
+}
 
 /* ── Data ─────────────────────────────────────────── */
 const services = [
@@ -768,17 +791,19 @@ export default function HomePage() {
               overflow: 'hidden',
             }}
           >
-            <Spline
-              scene="https://prod.spline.design/PKsi7Y4gBsQxp387/scene.splinecode"
-              onLoad={handleSplineLoad}
-              style={{
-                width: '100%',
-                height: 'calc(100% + 120px)',
-                marginTop: '-60px',
-                background: 'transparent',
-                pointerEvents: 'auto',
-              }}
-            />
+            <SplineErrorBoundary>
+              <Spline
+                scene="https://prod.spline.design/PKsi7Y4gBsQxp387/scene.splinecode"
+                onLoad={handleSplineLoad}
+                style={{
+                  width: '100%',
+                  height: 'calc(100% + 120px)',
+                  marginTop: '-60px',
+                  background: 'transparent',
+                  pointerEvents: 'auto',
+                }}
+              />
+            </SplineErrorBoundary>
 
             {/* Light Mode localized purple floor light pool (additive 3D light clips to white on light planes) */}
             {currentTheme === 'light' && splineLoaded && (

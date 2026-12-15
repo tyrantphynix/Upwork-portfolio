@@ -20,14 +20,14 @@ export default function Preloader() {
     }
     document.body.style.overflow = 'hidden';
 
-    // Fast, crisp increment (~450ms total)
+    // Fast, crisp increment (~500ms total)
     const interval = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
           clearInterval(interval);
           return 100;
         }
-        const step = Math.floor(Math.random() * 5) + 4; // Increments of 4 to 8
+        const step = Math.floor(Math.random() * 5) + 4;
         return prev + step > 100 ? 100 : prev + step;
       });
     }, 25);
@@ -51,11 +51,11 @@ export default function Preloader() {
           window.dispatchEvent(new Event('scroll'));
         }
         document.body.style.overflow = '';
-      }, 200);
+      }, 220);
 
       const destroyTimer = setTimeout(() => {
         setLoading(false);
-      }, 550);
+      }, 620);
 
       return () => {
         clearTimeout(exitTimer);
@@ -66,6 +66,10 @@ export default function Preloader() {
 
   if (!loading) return null;
 
+  const ringRadius = 52;
+  const ringCircumference = 2 * Math.PI * ringRadius;
+  const ringOffset = ringCircumference - (progress / 100) * ringCircumference;
+
   return (
     <div
       id="custom-p-preloader"
@@ -73,106 +77,229 @@ export default function Preloader() {
         position: 'fixed',
         inset: 0,
         zIndex: 99999,
-        backgroundColor: '#050505',
-        background: 'radial-gradient(circle at 50% 45%, rgba(162, 89, 255, 0.05) 0%, rgba(10, 207, 131, 0.03) 50%, transparent 100%), #050505',
+        backgroundColor: '#05070D',
+        backgroundImage: `
+          radial-gradient(circle at 50% 44%, rgba(0, 180, 255, 0.14) 0%, rgba(16, 229, 154, 0.08) 34%, transparent 68%),
+          linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px)
+        `,
+        backgroundSize: '100% 100%, 48px 48px, 48px 48px',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
         opacity: exiting ? 0 : 1,
-        transition: 'opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
+        transition: 'opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1)',
         pointerEvents: exiting ? 'none' : 'auto',
+        overflow: 'hidden',
       }}
     >
+      {/* Breathing Ambient Halo */}
+      <div
+        style={{
+          position: 'absolute',
+          width: '340px',
+          height: '340px',
+          borderRadius: '50%',
+          background: 'radial-gradient(circle, rgba(0, 180, 255, 0.16) 0%, rgba(16, 229, 154, 0.10) 45%, transparent 72%)',
+          filter: 'blur(36px)',
+          animation: 'preloaderPulse 3.2s ease-in-out infinite',
+          pointerEvents: 'none',
+        }}
+      />
+
       {/* Central Content Container */}
       <div
         style={{
+          position: 'relative',
+          zIndex: 1,
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          gap: '32px',
-          transform: exiting ? 'scale(0.97) translateY(-6px)' : 'none',
+          gap: '24px',
+          transform: exiting ? 'scale(0.96) translateY(-8px)' : 'none',
           transition: 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)',
         }}
       >
-        {/* YAWD Logo Monogram */}
-        <div style={{ position: 'relative', width: '96px', height: '96px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        {/* Dual-Ring Orbital Emblem */}
+        <div
+          style={{
+            position: 'relative',
+            width: '128px',
+            height: '128px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
           <svg
-            width="96"
-            height="96"
-            viewBox="0 0 100 100"
+            width="128"
+            height="128"
+            viewBox="0 0 128 128"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
             style={{ position: 'absolute', inset: 0 }}
           >
-            {/* Spinning decorative outer dashed ring */}
+            <defs>
+              <linearGradient id="yawdRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#00B4FF" />
+                <stop offset="100%" stopColor="#10E59A" />
+              </linearGradient>
+            </defs>
+
+            {/* Outer Spinning Dashed Orbit */}
             <circle
-              cx="50"
-              cy="50"
-              r="46"
-              stroke="#FFFFFF"
-              strokeWidth="0.75"
-              strokeDasharray="4 8"
-              opacity="0.18"
+              cx="64"
+              cy="64"
+              r="60"
+              stroke="url(#yawdRingGrad)"
+              strokeWidth="1"
+              strokeDasharray="3 7"
+              opacity="0.35"
               style={{
                 transformOrigin: 'center',
-                animation: 'preloaderSpin 25s linear infinite',
+                animation: 'preloaderSpin 22s linear infinite',
+              }}
+            />
+
+            {/* Track Ring */}
+            <circle
+              cx="64"
+              cy="64"
+              r={ringRadius}
+              stroke="rgba(255, 255, 255, 0.08)"
+              strokeWidth="2.5"
+            />
+
+            {/* Animated Progress Arc */}
+            <circle
+              cx="64"
+              cy="64"
+              r={ringRadius}
+              stroke="url(#yawdRingGrad)"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeDasharray={ringCircumference}
+              strokeDashoffset={ringOffset}
+              transform="rotate(-90 64 64)"
+              style={{
+                transition: 'stroke-dashoffset 0.14s ease-out',
+                filter: 'drop-shadow(0 0 6px rgba(0, 180, 255, 0.5))',
               }}
             />
           </svg>
+
+          {/* Glowing YAWD Logo */}
           <img
             src="/images/yawd-logo.png"
             alt="YAWD Technologies"
-            width={54}
-            height={54}
+            width={64}
+            height={64}
             style={{
-              width: '54px',
-              height: '54px',
+              width: '64px',
+              height: '64px',
               objectFit: 'contain',
-              opacity: 0.4 + (progress / 100) * 0.6,
+              opacity: 0.55 + (progress / 100) * 0.45,
               transform: `scale(${0.92 + (progress / 100) * 0.08})`,
+              filter: 'drop-shadow(0 0 18px rgba(0, 180, 255, 0.35))',
               transition: 'opacity 0.15s ease-out, transform 0.15s ease-out',
             }}
           />
         </div>
 
-        {/* Linear Loading Progress Bar */}
+        {/* Two-Tone Brand Wordmark */}
         <div
           style={{
-            width: '260px',
-            height: '6px',
-            backgroundColor: '#1E1E1F',
-            borderRadius: '9999px',
-            overflow: 'hidden',
-            position: 'relative',
-            boxShadow: 'inset 0 1px 2px rgba(0, 0, 0, 0.6)',
+            fontFamily: 'var(--font-body)',
+            fontSize: '1.35rem',
+            fontWeight: 800,
+            letterSpacing: '-0.04em',
+            lineHeight: 1,
+            display: 'inline-flex',
+            alignItems: 'baseline',
           }}
         >
-          <div
+          <span
             style={{
-              height: '100%',
-              width: `${progress}%`,
-              backgroundColor: '#FFFFFF',
-              borderRadius: '9999px',
-              transition: 'width 0.15s ease-out',
-              boxShadow: '0 0 8px rgba(255, 255, 255, 0.4)',
+              background: 'linear-gradient(135deg, #00B4FF 0%, #10E59A 100%)',
+              WebkitBackgroundClip: 'text',
+              backgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
             }}
-          />
+          >
+            yawd
+          </span>
+          <span style={{ color: '#F0F4F8' }}>technologies</span>
+          <span
+            style={{
+              background: 'linear-gradient(135deg, #00B4FF 0%, #10E59A 100%)',
+              WebkitBackgroundClip: 'text',
+              backgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              marginLeft: '1px',
+            }}
+          >
+            .
+          </span>
         </div>
 
+        {/* Progress Bar + Percentage */}
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
+          <div
+            style={{
+              width: '280px',
+              height: '5px',
+              backgroundColor: 'rgba(255, 255, 255, 0.08)',
+              borderRadius: '9999px',
+              overflow: 'hidden',
+              position: 'relative',
+              border: '1px solid rgba(255, 255, 255, 0.06)',
+            }}
+          >
+            <div
+              style={{
+                height: '100%',
+                width: `${progress}%`,
+                background: 'linear-gradient(90deg, #00B4FF 0%, #10E59A 100%)',
+                borderRadius: '9999px',
+                transition: 'width 0.14s ease-out',
+                boxShadow: '0 0 12px rgba(16, 229, 154, 0.65)',
+              }}
+            />
+          </div>
 
+          <div
+            style={{
+              width: '280px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              fontFamily: 'var(--font-mono)',
+              fontSize: '0.68rem',
+              letterSpacing: '0.1em',
+              color: 'rgba(240, 244, 248, 0.45)',
+            }}
+          >
+            <span>INITIALIZING</span>
+            <span style={{ color: '#10E59A', fontWeight: 700 }}>{progress}%</span>
+          </div>
+        </div>
 
-        {/* Small Footer Text */}
+        {/* Tagline Glass Pill */}
         <div
           style={{
-            display: 'flex',
+            display: 'inline-flex',
             alignItems: 'center',
             gap: '8px',
+            padding: '6px 14px',
+            borderRadius: '9999px',
+            background: 'rgba(255, 255, 255, 0.04)',
+            border: '1px solid rgba(255, 255, 255, 0.09)',
             fontFamily: 'var(--font-mono)',
-            fontSize: '0.62rem',
-            letterSpacing: '0.05em',
-            color: 'rgba(255, 255, 255, 0.35)',
-            marginTop: '8px',
+            fontSize: '0.65rem',
+            letterSpacing: '0.12em',
+            color: 'rgba(240, 244, 248, 0.65)',
+            textTransform: 'uppercase',
           }}
         >
           <span
@@ -180,12 +307,12 @@ export default function Preloader() {
               width: '6px',
               height: '6px',
               borderRadius: '50%',
-              background: '#F97316',
+              background: '#10E59A',
               display: 'inline-block',
-              boxShadow: '0 0 6px rgba(249, 115, 22, 0.8)',
+              boxShadow: '0 0 8px rgba(16, 229, 154, 0.9)',
             }}
           />
-          <span>YAWD Technologies — You Ask, We Deliver</span>
+          <span>You Ask, We Deliver</span>
         </div>
       </div>
 
@@ -193,6 +320,10 @@ export default function Preloader() {
         @keyframes preloaderSpin {
           0% { transform: rotate(0deg); }
           100% { transform: rotate(360deg); }
+        }
+        @keyframes preloaderPulse {
+          0%, 100% { transform: scale(0.95); opacity: 0.75; }
+          50% { transform: scale(1.08); opacity: 1; }
         }
       `}</style>
     </div>
