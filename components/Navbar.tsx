@@ -207,17 +207,30 @@ export default function Navbar() {
               href="/"
               id="nav-logo"
               style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '1.05rem',
-                fontWeight: 700,
+                fontFamily: 'var(--font-body)',
+                fontSize: 'clamp(1.35rem, 2vw, 1.62rem)',
+                fontWeight: 800,
                 color: 'var(--text-primary)',
-                letterSpacing: '-0.03em',
+                letterSpacing: '-0.045em',
+                lineHeight: 1,
+                display: 'inline-flex',
+                alignItems: 'baseline',
                 flexShrink: 0,
                 textDecoration: 'none',
                 pointerEvents: 'auto',
               }}
             >
-              chirag<span style={{ color: 'var(--accent)' }}>.</span>
+              chirag
+              <span
+                style={{
+                  background: 'linear-gradient(135deg, #6B5EE4 0%, #38BDF8 65%, #FF6B6B 100%)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  marginLeft: '1px',
+                }}
+              >
+                .
+              </span>
             </Link>
 
             {/* Desktop links + Controls wrapper (aligned right) */}
