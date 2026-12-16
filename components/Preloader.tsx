@@ -20,20 +20,48 @@ export default function Preloader() {
     }
     document.body.style.overflow = 'hidden';
 
-    // Fast, crisp increment (~500ms total)
+    const isHome = typeof window !== 'undefined' && window.location.pathname === '/';
+    let splineReady =
+      !isHome ||
+      (typeof window !== 'undefined' &&
+        Boolean((window as unknown as { __yawdSplineReady?: boolean }).__yawdSplineReady));
+
+    const handleSplineReady = () => {
+      splineReady = true;
+    };
+
+    if (typeof window !== 'undefined' && isHome) {
+      window.addEventListener('yawd-spline-ready', handleSplineReady);
+    }
+
+    // Safety timeout so slow/offline networks never stall the preloader
+    const safetyTimer = setTimeout(() => {
+      splineReady = true;
+    }, 4500);
+
+    // Smoothly advance to 85% while waiting for Spline, then finish to 100%
     const interval = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
           clearInterval(interval);
           return 100;
         }
-        const step = Math.floor(Math.random() * 5) + 4;
+        if (!splineReady) {
+          if (prev >= 85) return 85;
+          const step = prev < 60 ? Math.floor(Math.random() * 4) + 3 : 1;
+          return Math.min(85, prev + step);
+        }
+        const step = Math.floor(Math.random() * 6) + 7;
         return prev + step > 100 ? 100 : prev + step;
       });
-    }, 25);
+    }, 30);
 
     return () => {
       clearInterval(interval);
+      clearTimeout(safetyTimer);
+      if (typeof window !== 'undefined' && isHome) {
+        window.removeEventListener('yawd-spline-ready', handleSplineReady);
+      }
       document.body.style.overflow = '';
     };
   }, []);

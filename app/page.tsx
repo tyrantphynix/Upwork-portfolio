@@ -52,6 +52,10 @@ class SplineErrorBoundary extends Component<
 
   componentDidCatch(error: Error) {
     console.warn('Spline 3D scene failed to load:', error.message);
+    if (typeof window !== 'undefined') {
+      (window as unknown as { __yawdSplineReady?: boolean }).__yawdSplineReady = true;
+      window.dispatchEvent(new Event('yawd-spline-ready'));
+    }
   }
 
   render() {
@@ -654,6 +658,10 @@ export default function HomePage() {
   const handleSplineLoad = (splineApp: Application) => {
     splineAppRef.current = splineApp;
     setSplineLoaded(true);
+    if (typeof window !== 'undefined') {
+      (window as unknown as { __yawdSplineReady?: boolean }).__yawdSplineReady = true;
+      window.dispatchEvent(new Event('yawd-spline-ready'));
+    }
     if (typeof document !== 'undefined') {
       const activeTheme = (document.documentElement.getAttribute('data-theme') as 'dark' | 'light') || 'dark';
       setCurrentTheme(activeTheme);
@@ -791,6 +799,26 @@ export default function HomePage() {
               overflow: 'hidden',
             }}
           >
+            {/* Subtle center aura while 3D robot initializes */}
+            <div
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                left: '50%',
+                top: '54%',
+                transform: 'translate(-50%, -50%)',
+                width: 'min(420px, 75vw)',
+                height: 'min(420px, 75vw)',
+                borderRadius: '50%',
+                background:
+                  'radial-gradient(circle, rgba(0, 180, 255, 0.16) 0%, rgba(16, 229, 154, 0.08) 45%, transparent 72%)',
+                filter: 'blur(36px)',
+                opacity: splineLoaded ? 0 : 1,
+                transition: 'opacity 0.6s ease',
+                pointerEvents: 'none',
+                zIndex: 1,
+              }}
+            />
             <SplineErrorBoundary>
               <Spline
                 scene="https://prod.spline.design/PKsi7Y4gBsQxp387/scene.splinecode"
