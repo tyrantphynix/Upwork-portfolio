@@ -833,27 +833,28 @@ export default function HomePage() {
               />
             </SplineErrorBoundary>
 
-            {/* Light Mode localized purple floor light pool (additive 3D light clips to white on light planes) */}
-            {currentTheme === 'light' && splineLoaded && (
-              <div
-                aria-hidden="true"
-                style={{
-                  position: 'absolute',
-                  left: '50%',
-                  top: '76%',
-                  transform: 'translate(-50%, -50%)',
-                  width: 'min(820px, 95vw)',
-                  height: '300px',
-                  borderRadius: '50%',
-                  background:
-                    'radial-gradient(ellipse at center, rgba(107, 94, 228, 0.52) 0%, rgba(139, 111, 232, 0.30) 45%, rgba(107, 94, 228, 0.0) 78%)',
-                  filter: 'blur(30px)',
-                  mixBlendMode: 'multiply',
-                  pointerEvents: 'none',
-                  zIndex: 2,
-                }}
-              />
-            )}
+            {/* Light Mode localized purple floor light pool (always mounted so it is pre-rendered before switching to light mode) */}
+            <div
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                left: '50%',
+                top: '76%',
+                transform: 'translate(-50%, -50%)',
+                width: 'min(820px, 95vw)',
+                height: '300px',
+                borderRadius: '50%',
+                background:
+                  'radial-gradient(ellipse at center, rgba(107, 94, 228, 0.52) 0%, rgba(139, 111, 232, 0.30) 45%, rgba(107, 94, 228, 0.0) 78%)',
+                filter: 'blur(30px)',
+                mixBlendMode: 'multiply',
+                opacity: currentTheme === 'light' && splineLoaded ? 1 : 0,
+                willChange: 'opacity',
+                transition: 'opacity 0.25s ease',
+                pointerEvents: 'none',
+                zIndex: 2,
+              }}
+            />
           </div>
         )}
 
