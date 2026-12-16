@@ -8,70 +8,39 @@ export default function Preloader() {
   const [exiting, setExiting] = useState(false);
 
   useEffect(() => {
-    // Check if user already saw the preloader in this session
-    if (typeof window !== 'undefined' && sessionStorage.getItem('yawd_portfolio_preloaded')) {
-      setLoading(false);
-      return;
-    }
-
     if (typeof window !== 'undefined') {
       window.history.scrollRestoration = 'manual';
       window.scrollTo(0, 0);
     }
     document.body.style.overflow = 'hidden';
 
-    const isHome = typeof window !== 'undefined' && window.location.pathname === '/';
-    let splineReady =
-      !isHome ||
-      (typeof window !== 'undefined' &&
-        Boolean((window as unknown as { __yawdSplineReady?: boolean }).__yawdSplineReady));
+    const duration = 2500;
+    const startTime = performance.now();
+    let rafId = 0;
 
-    const handleSplineReady = () => {
-      splineReady = true;
+    const tick = (now: number) => {
+      const elapsed = now - startTime;
+      const ratio = Math.min(1, elapsed / duration);
+      // Smooth ease-out curve from 0 to 100 over 2.5s
+      const eased = 1 - Math.pow(1 - ratio, 2.2);
+      const next = Math.min(100, Math.round(eased * 100));
+      setProgress(next);
+
+      if (ratio < 1) {
+        rafId = requestAnimationFrame(tick);
+      }
     };
 
-    if (typeof window !== 'undefined' && isHome) {
-      window.addEventListener('yawd-spline-ready', handleSplineReady);
-    }
-
-    // Safety timeout so slow/offline networks never stall the preloader
-    const safetyTimer = setTimeout(() => {
-      splineReady = true;
-    }, 4500);
-
-    // Smoothly advance to 85% while waiting for Spline, then finish to 100%
-    const interval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          return 100;
-        }
-        if (!splineReady) {
-          if (prev >= 85) return 85;
-          const step = prev < 60 ? Math.floor(Math.random() * 4) + 3 : 1;
-          return Math.min(85, prev + step);
-        }
-        const step = Math.floor(Math.random() * 6) + 7;
-        return prev + step > 100 ? 100 : prev + step;
-      });
-    }, 30);
+    rafId = requestAnimationFrame(tick);
 
     return () => {
-      clearInterval(interval);
-      clearTimeout(safetyTimer);
-      if (typeof window !== 'undefined' && isHome) {
-        window.removeEventListener('yawd-spline-ready', handleSplineReady);
-      }
+      cancelAnimationFrame(rafId);
       document.body.style.overflow = '';
     };
   }, []);
 
   useEffect(() => {
     if (progress >= 100) {
-      try {
-        sessionStorage.setItem('yawd_portfolio_preloaded', 'true');
-      } catch (e) {}
-
       const exitTimer = setTimeout(() => {
         setExiting(true);
         if (typeof window !== 'undefined') {
