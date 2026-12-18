@@ -6,26 +6,54 @@ import CursorGlow from '@/components/CursorGlow';
 import Preloader from '@/components/Preloader';
 import SmoothScroll from '@/components/SmoothScroll';
 import FloatingChatbot from '@/components/FloatingChatbot';
+import StructuredData from '@/components/StructuredData';
 import { siteConfig } from '@/config/site';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
   title: {
-    default: 'YAWD Technologies — You Ask, We Deliver',
+    default: siteConfig.title,
     template: '%s | YAWD Technologies',
   },
-  description:
-    'YAWD Technologies (You Ask, We Deliver) — Full-stack software, web, mobile, and AI-integrated product engineering for modern businesses.',
-  keywords: ['YAWD Technologies', 'You Ask We Deliver', 'Software Development', 'Web Development', 'Mobile Apps', 'React', 'Next.js', 'AI Integration'],
-  authors: [{ name: 'YAWD Technologies', url: siteConfig.mailto }],
+  description: siteConfig.description,
+  keywords: siteConfig.keywords,
+  authors: [
+    { name: siteConfig.founder, url: `${siteConfig.url}/about` },
+    { name: siteConfig.name, url: siteConfig.url },
+  ],
+  creator: siteConfig.founder,
+  publisher: siteConfig.name,
+  alternates: {
+    canonical: '/',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
   icons: {
     icon: '/images/yawd-logo.png',
     shortcut: '/images/yawd-logo.png',
     apple: '/images/yawd-logo.png',
   },
   openGraph: {
-    title: 'YAWD Technologies — You Ask, We Deliver',
-    description: 'Building scalable web, mobile & AI applications for modern businesses.',
+    title: siteConfig.title,
+    description: siteConfig.description,
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    locale: 'en_IN',
     type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: siteConfig.title,
+    description: siteConfig.description,
   },
 };
 
@@ -64,6 +92,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
+        <StructuredData />
         <Preloader />
         <SmoothScroll>
           <CursorGlow />

@@ -208,7 +208,7 @@ export default function ServicesClient() {
                 marginBottom: '32px',
               }}
             >
-              From initial product architecture to final production deployment — we partner with businesses to build fast, scalable, and visually captivating software.
+              From initial product architecture to final production deployment — based in Sector 50, Gurugram (Gurgaon), we partner with businesses across Delhi NCR, India, and worldwide to build fast, scalable websites, mobile apps, and AI software.
             </p>
 
             {/* Pill-styled Category Filters */}

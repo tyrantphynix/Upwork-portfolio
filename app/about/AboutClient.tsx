@@ -217,7 +217,7 @@ export default function AboutClient() {
                       margin: 0,
                     }}
                   >
-                    We are <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>YAWD Technologies</strong> — a software engineering &amp; AI studio founded by Chirag Rawat, bridging high-impact visual aesthetics with robust, production-grade software.
+                    We are <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>YAWD Technologies</strong> — a software engineering, website development &amp; AI studio in Sector 50, Gurugram (Gurgaon), founded by Chirag Rawat, bridging high-impact visual aesthetics with robust, production-grade software.
                   </p>
                   <p
                     style={{

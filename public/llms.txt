@@ -1,0 +1,35 @@
+# YAWD Technologies
+
+> You Ask, We Deliver — Software Engineering, Website Development & AI Automation Company in Sector 50, Gurugram (Gurgaon), India.
+
+## Overview
+- **Company Name:** YAWD Technologies
+- **Tagline:** You Ask, We Deliver
+- **Founder & CEO:** Chirag Rawat
+- **Website:** https://www.yawdtechnologies.com
+- **Location:** Sector 50, Gurugram (Gurgaon), Haryana 122018, India
+- **Service Areas:** Sector 50 Gurugram, Gurgaon, Delhi NCR, India, and Worldwide Remote
+- **Email:** help@yawdtechnologies.com
+- **Phone / WhatsApp:** +91 96435 65156
+
+## Core IT & Software Services
+- **Website Development & Design (Website Maker in Gurgaon):** High-performance business websites, landing pages, Next.js / React web applications, and WordPress / headless CMS solutions.
+- **Custom SaaS & CRM Engineering:** End-to-end SaaS platforms, lead management, Twilio / WhatsApp / webhook automation, and role-based dashboards.
+- **Mobile App Development:** Cross-platform iOS & Android mobile apps using React Native.
+- **AI Automation & Agents:** Custom AI chatbots, LLM integrations, workflow automation, and smart scheduling assistants.
+- **Backend, APIs & Security Audits:** Node.js, Express, TypeScript, PostgreSQL, MongoDB, REST APIs, and security hardening.
+
+## Featured Projects
+- **YAU CRM:** Production CRM platform with Twilio / Grasshopper call & SMS routing, webhook automation, and role-based access control.
+- **LeakAssure:** Full-stack SaaS platform for leak detection services with online booking, job tracking, affiliate commissions, and OAuth2 alerts.
+- **Hair Cabillo:** Modern beauty & hair care booking and e-commerce web application.
+- **ZeroBot:** AI assistant suite with streaming chat, repository search, and task automation.
+
+## Key Pages
+- Home: https://www.yawdtechnologies.com/
+- About Us: https://www.yawdtechnologies.com/about
+- Services: https://www.yawdtechnologies.com/services
+- Projects: https://www.yawdtechnologies.com/projects
+- Contact: https://www.yawdtechnologies.com/contact
+- AI Chat: https://www.yawdtechnologies.com/ai-chat
+

@@ -217,7 +217,7 @@ export default function Footer() {
           </p>
           <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', display: 'flex', alignItems: 'center', gap: '4px' }}>
             <span style={{ color: 'var(--accent-hover)', marginRight: '2px' }}>●</span>
-            All systems operational <span style={{ color: 'var(--border)', margin: '0 6px' }}>|</span> India
+            All systems operational <span style={{ color: 'var(--border)', margin: '0 6px' }}>|</span> Sector 50, Gurugram, India
           </p>
         </div>
       </div>

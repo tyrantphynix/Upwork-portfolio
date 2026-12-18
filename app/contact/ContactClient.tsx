@@ -16,6 +16,7 @@ import {
   FiShield,
   FiArrowUpRight,
   FiHelpCircle,
+  FiMapPin,
 } from 'react-icons/fi';
 import { FaXTwitter } from 'react-icons/fa6';
 import ScrollReveal from '@/components/ScrollReveal';
@@ -101,6 +102,11 @@ const faqs = [
     icon: FiGlobe,
     q: 'What happens after I submit a project inquiry?',
     a: 'We review all submitted requirements carefully and respond within 24 hours with initial project scope estimates and a discovery call booking link.',
+  },
+  {
+    icon: FiMapPin,
+    q: 'Where is YAWD Technologies located and do you serve Gurgaon businesses?',
+    a: 'YAWD Technologies is based in Sector 50, Gurugram (Gurgaon), Haryana. We provide website development, mobile apps, custom CRM/SaaS, and IT services for local businesses in Gurgaon & Delhi NCR as well as clients across India and worldwide.',
   },
 ];
 
@@ -472,7 +478,7 @@ export default function ContactClient() {
                   </h4>
 
                   <p style={{ fontSize: '0.88rem', lineHeight: 1.65, color: 'rgba(255, 255, 255, 0.90)', margin: 0 }}>
-                    Operating in IST (UTC +5:30) · Partnering with businesses across India and globally.
+                    Operating from Sector 50, Gurugram (Gurgaon), India (IST UTC +5:30) · Partnering with businesses across Gurgaon, Delhi NCR, India, and globally.
                   </p>
                 </div>
               </div>
