@@ -456,7 +456,7 @@ export default function FloatingChatbot() {
                 Ai Assistance
               </p>
               <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.3 }}>
-                Groq · Gemini Fallback
+                Gemini 2.5 · Groq Fallback
               </p>
             </div>
           </div>

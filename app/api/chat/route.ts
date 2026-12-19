@@ -1,8 +1,9 @@
 import { NextRequest } from 'next/server';
 import { siteConfig } from '@/config/site';
 
-const DEFAULT_GROQ_MODEL = 'llama-3.3-70b-versatile';
-const FALLBACK_GROQ_MODEL = 'llama-3.1-8b-instant';
+const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
+const DEFAULT_GROQ_MODEL = 'openai/gpt-oss-120b';
+const FALLBACK_GROQ_MODEL = 'qwen/qwen3.8-27b';
 
 const contactEmail = siteConfig.email;
 const contactPhone = siteConfig.phone;
@@ -69,11 +70,13 @@ Guidelines:
 
 export async function POST(req: NextRequest) {
   try {
-    const apiKey = process.env.GROQ_API_KEY;
-    if (!apiKey) {
-      console.error('Error: GROQ_API_KEY is not set in environment variables.');
+    const geminiKey = process.env.GEMINI_API_KEY;
+    const groqKey = process.env.GROQ_API_KEY;
+
+    if (!geminiKey && !groqKey) {
+      console.error('Error: Neither GEMINI_API_KEY nor GROQ_API_KEY is set in environment variables.');
       return Response.json(
-        { error: 'Groq API Key is not configured on the server. Please check your environment variables.' },
+        { error: 'AI API Key is not configured on the server. Please check your environment variables.' },
         { status: 500 }
       );
     }
@@ -87,10 +90,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Determine the system instructions based on the active tab mode
     const systemPrompt = SYSTEM_PROMPTS[activeTab as keyof typeof SYSTEM_PROMPTS] || SYSTEM_PROMPTS.General;
 
-    // Filter out welcome prompts (IDs starting with 'init') from the model history
     const history = messages
       .filter((msg: any) => msg.id && !msg.id.startsWith('init'))
       .map((msg: any) => ({
@@ -98,51 +99,77 @@ export async function POST(req: NextRequest) {
         content: msg.content,
       }));
 
-    // Limit conversation context to the last 10 messages
     const limitedHistory = history.slice(-10);
+    const chatMessages = [{ role: 'system', content: systemPrompt }, ...limitedHistory];
 
-    // Prepend the system instructions as the first message
-    const groqMessages = [
-      { role: 'system', content: systemPrompt },
-      ...limitedHistory
-    ];
+    let response: Response | null = null;
+    let lastProvider = 'Gemini';
 
-    const modelToUse = process.env.GROQ_MODEL || DEFAULT_GROQ_MODEL;
-
-    let response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: modelToUse,
-        messages: groqMessages,
-        temperature: 0.5,
-        max_tokens: 1024,
-      }),
-    });
-
-    // If the chosen model is not found/accessible, attempt a fallback to a standard model
-    if (!response.ok && response.status === 404 && modelToUse !== FALLBACK_GROQ_MODEL) {
-      console.warn(`Model "${modelToUse}" unavailable. Retrying with fallback "${FALLBACK_GROQ_MODEL}"...`);
-      response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+    // 1. Primary: Google Gemini (OpenAI-compatible endpoint)
+    if (geminiKey) {
+      const geminiModel = process.env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL;
+      response = await fetch('https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', {
         method: 'POST',
         headers: {
-          'Authorization': `Bearer ${apiKey}`,
+          Authorization: `Bearer ${geminiKey}`,
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          model: FALLBACK_GROQ_MODEL,
-          messages: groqMessages,
+          model: geminiModel,
+          messages: chatMessages,
           temperature: 0.5,
           max_tokens: 1024,
         }),
       });
+
+      if (!response.ok) {
+        console.warn(`Gemini API returned ${response.status}. Attempting Groq fallback if configured...`);
+      }
+    }
+
+    // 2. Fallback: Groq
+    if ((!response || !response.ok) && groqKey) {
+      lastProvider = 'Groq';
+      const modelToUse = process.env.GROQ_MODEL || DEFAULT_GROQ_MODEL;
+
+      response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${groqKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          model: modelToUse,
+          messages: chatMessages,
+          temperature: 0.5,
+          max_tokens: 1024,
+        }),
+      });
+
+      if (!response.ok && response.status === 404 && modelToUse !== FALLBACK_GROQ_MODEL) {
+        console.warn(`Model "${modelToUse}" unavailable. Retrying with fallback "${FALLBACK_GROQ_MODEL}"...`);
+        response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${groqKey}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            model: FALLBACK_GROQ_MODEL,
+            messages: chatMessages,
+            temperature: 0.5,
+            max_tokens: 1024,
+          }),
+        });
+      }
+    }
+
+    if (!response) {
+      return Response.json({ error: 'No AI provider response received.' }, { status: 500 });
     }
 
     if (!response.ok) {
-      let errorMessage = `Groq API error: ${response.statusText || response.status}`;
+      let errorMessage = `${lastProvider} API error: ${response.statusText || response.status}`;
       try {
         const errorData = await response.json();
         if (errorData?.error?.message) {
@@ -153,11 +180,11 @@ export async function POST(req: NextRequest) {
         if (rawText) errorMessage = rawText;
       }
 
-      console.error('Groq API returned an error:', { status: response.status, message: errorMessage });
+      console.error(`${lastProvider} API returned an error:`, { status: response.status, message: errorMessage });
 
       if (response.status === 401) {
         return Response.json(
-          { error: 'Invalid or unauthorized Groq API Key. Please check GROQ_API_KEY in your .env.local file.' },
+          { error: `Invalid or unauthorized ${lastProvider} API Key. Please check your environment variables.` },
           { status: 401 }
         );
       }
