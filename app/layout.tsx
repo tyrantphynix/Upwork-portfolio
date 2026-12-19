@@ -38,9 +38,9 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: '/images/yawd-logo.png',
+    icon: [{ url: '/images/yawd-logo.png', type: 'image/png', sizes: '1024x1024' }],
     shortcut: '/images/yawd-logo.png',
-    apple: '/images/yawd-logo.png',
+    apple: [{ url: '/images/yawd-logo.png', type: 'image/png', sizes: '1024x1024' }],
   },
   openGraph: {
     title: siteConfig.title,

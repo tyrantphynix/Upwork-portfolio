@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
     const resend = new Resend(resendApiKey);
 
     // 4. Construct Email details
-    const recipient = process.env.CONTACT_NOTIFICATION_EMAIL || 'help@yawdtechnologies.com';
+    const recipient = process.env.CONTACT_NOTIFICATION_EMAIL || 'hello@yawdtechnologies.com';
     const budgetLabel = pricePreference === 'budget' ? budget : 'Estimate / Suggest Price';
 
     // 5. Send Notification Email
