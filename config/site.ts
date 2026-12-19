@@ -2,9 +2,9 @@ export const siteConfig = {
   name: 'YAWD Technologies',
   shortName: 'yawdtechnologies',
   tagline: 'You Ask, We Deliver',
-  title: 'YAWD Technologies — Software, Web & AI Solutions in Gurgaon | You Ask, We Deliver',
+  title: 'YAWD Technologies — Web, App & AI Services in Gurgaon',
   description:
-    'YAWD Technologies is a software engineering, website development, and AI automation company in Sector 50, Gurugram (Gurgaon), India, founded by Chirag Rawat. Custom websites, SaaS, mobile apps & CRM systems.',
+    'YAWD Technologies in Sector 50, Gurgaon, founded by Chirag Rawat, builds custom websites, mobile apps, CRM & AI software. You Ask, We Deliver.',
   url: 'https://www.yawdtechnologies.com',
   founder: 'Chirag Rawat',
   email: process.env.NEXT_PUBLIC_YAWD_CONTACT_EMAIL || 'help@yawdtechnologies.com',
