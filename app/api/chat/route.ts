@@ -103,26 +103,48 @@ export async function POST(req: NextRequest) {
     const chatMessages = [{ role: 'system', content: systemPrompt }, ...limitedHistory];
 
     let response: Response | null = null;
-    let lastProvider = 'Gemini';
+    let lastProvider: 'Gemini' | 'Groq' = 'Gemini';
 
-    // 1. Primary: Google Gemini (OpenAI-compatible endpoint)
+    // 1. Primary: Google Gemini (official native generateContent endpoint)
     if (geminiKey) {
-      const geminiModel = process.env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL;
-      response = await fetch('https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${geminiKey}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          model: geminiModel,
-          messages: chatMessages,
-          temperature: 0.5,
-          max_tokens: 1024,
-        }),
-      });
+      const primaryGeminiModel = process.env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL;
+      const geminiModelsToTry =
+        primaryGeminiModel === 'gemini-2.0-flash'
+          ? [primaryGeminiModel]
+          : [primaryGeminiModel, 'gemini-2.0-flash'];
 
-      if (!response.ok) {
+      const geminiContents = limitedHistory.map((msg) => ({
+        role: msg.role === 'assistant' ? 'model' : 'user',
+        parts: [{ text: msg.content }],
+      }));
+
+      for (const modelName of geminiModelsToTry) {
+        response = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent`,
+          {
+            method: 'POST',
+            headers: {
+              'x-goog-api-key': geminiKey,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: systemPrompt }] },
+              contents: geminiContents,
+              generationConfig: {
+                temperature: 0.5,
+                maxOutputTokens: 1024,
+              },
+            }),
+          }
+        );
+
+        if (response.ok || response.status !== 404) {
+          break;
+        }
+        console.warn(`Gemini model "${modelName}" returned 404. Trying next fallback...`);
+      }
+
+      if (response && !response.ok) {
         console.warn(`Gemini API returned ${response.status}. Attempting Groq fallback if configured...`);
       }
     }
@@ -196,7 +218,10 @@ export async function POST(req: NextRequest) {
     }
 
     const data = await response.json();
-    const content = data.choices?.[0]?.message?.content || '';
+    const content =
+      lastProvider === 'Gemini'
+        ? data.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text || '').join('') || ''
+        : data.choices?.[0]?.message?.content || '';
 
     return Response.json({ content });
   } catch (error: any) {
