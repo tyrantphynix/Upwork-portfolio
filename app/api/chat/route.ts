@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server';
 import { siteConfig } from '@/config/site';
 
-const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
+const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 const DEFAULT_GROQ_MODEL = 'openai/gpt-oss-120b';
 const FALLBACK_GROQ_MODEL = 'qwen/qwen3.8-27b';
 
@@ -109,14 +109,16 @@ export async function POST(req: NextRequest) {
     if (geminiKey) {
       const primaryGeminiModel = process.env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL;
       const geminiModelsToTry =
-        primaryGeminiModel === 'gemini-2.0-flash'
+        primaryGeminiModel === 'gemini-flash-latest'
           ? [primaryGeminiModel]
-          : [primaryGeminiModel, 'gemini-2.0-flash'];
+          : [primaryGeminiModel, 'gemini-flash-latest'];
 
       const geminiContents = limitedHistory.map((msg) => ({
         role: msg.role === 'assistant' ? 'model' : 'user',
         parts: [{ text: msg.content }],
       }));
+
+      let lastGeminiError = '';
 
       for (const modelName of geminiModelsToTry) {
         response = await fetch(
@@ -138,14 +140,21 @@ export async function POST(req: NextRequest) {
           }
         );
 
-        if (response.ok || response.status !== 404) {
+        if (response.ok) {
           break;
         }
-        console.warn(`Gemini model "${modelName}" returned 404. Trying next fallback...`);
+
+        const errBody = await response.clone().text().catch(() => '');
+        lastGeminiError = errBody || response.statusText;
+        console.warn(`Gemini model "${modelName}" returned ${response.status}:`, lastGeminiError);
+
+        if (response.status !== 404) {
+          break;
+        }
       }
 
       if (response && !response.ok) {
-        console.warn(`Gemini API returned ${response.status}. Attempting Groq fallback if configured...`);
+        console.warn(`Gemini failed (${response.status}: ${lastGeminiError}). Attempting Groq fallback if configured...`);
       }
     }
 
