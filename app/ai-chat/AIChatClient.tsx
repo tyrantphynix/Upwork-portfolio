@@ -378,7 +378,30 @@ export default function AIChatClient() {
     setInput('');
   };
 
+  const MODE_META: Record<
+    'General' | 'Task AI' | 'Smart Schedule' | 'Focus Mode',
+    { placeholder: string; hint: string }
+  > = {
+    General: {
+      placeholder: 'Message Nova...',
+      hint: '',
+    },
+    'Task AI': {
+      placeholder: 'Ask Task AI for code, scripts, or debugging...',
+      hint: 'Task AI active · e.g. "Write a bash script to backup PostgreSQL"',
+    },
+    'Smart Schedule': {
+      placeholder: 'List your tasks to build an hourly schedule...',
+      hint: 'Smart Schedule active · e.g. "Plan my 8-hour workday: coding, calls, breaks"',
+    },
+    'Focus Mode': {
+      placeholder: 'Share your goal for a Pomodoro focus plan...',
+      hint: 'Focus Mode active · e.g. "Help me finish my landing page in 3 hours"',
+    },
+  };
+
   const handleTabChange = (tabId: 'General' | 'Task AI' | 'Smart Schedule' | 'Focus Mode', e?: React.MouseEvent) => {
+    if (tabId === activeTab) return;
     setActiveTab(tabId);
 
     if (e?.currentTarget) {
@@ -413,6 +436,18 @@ export default function AIChatClient() {
         };
       }
       setMessages([tabInitMessage]);
+    } else {
+      // Insert a sleek inline divider pill so users immediately see the mode switched without creating a new chat
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `mode-${Date.now()}`,
+          role: 'ai',
+          content: `Switched to ${tabId} mode`,
+          timestamp: new Date(),
+        },
+      ]);
+      setTimeout(() => scrollToBottom('smooth', true), 40);
     }
   };
 
@@ -664,7 +699,41 @@ export default function AIChatClient() {
           paddingLeft: '4px',
         }}
       >
-        {messages.map((msg) => (
+        {messages.map((msg) => {
+          if (msg.id.startsWith('mode-')) {
+            return (
+              <div
+                key={msg.id}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '12px',
+                  width: '100%',
+                  animation: 'fadeSlideIn 0.25s ease both',
+                }}
+              >
+                <div style={{ flex: 1, height: '1px', background: 'var(--border)' }} />
+                <span
+                  style={{
+                    fontSize: '0.72rem',
+                    fontWeight: 600,
+                    letterSpacing: '0.02em',
+                    color: 'var(--accent)',
+                    background: 'var(--surface)',
+                    border: '1px solid var(--border)',
+                    padding: '4px 12px',
+                    borderRadius: '9999px',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  {msg.content}
+                </span>
+                <div style={{ flex: 1, height: '1px', background: 'var(--border)' }} />
+              </div>
+            );
+          }
+
+          return (
           <div
             key={msg.id}
             style={{
@@ -732,7 +801,8 @@ export default function AIChatClient() {
               </div>
             )}
           </div>
-        ))}
+          );
+        })}
 
         {loading && (
           <div
@@ -787,6 +857,29 @@ export default function AIChatClient() {
           zIndex: 10,
         }}
       >
+        {MODE_META[activeTab].hint && (
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              marginBottom: '8px',
+            }}
+          >
+            <span
+              style={{
+                fontSize: '0.72rem',
+                color: 'var(--text-secondary)',
+                background: 'var(--surface)',
+                border: '1px solid var(--border)',
+                padding: '3px 12px',
+                borderRadius: '9999px',
+              }}
+            >
+              {MODE_META[activeTab].hint}
+            </span>
+          </div>
+        )}
         <form
           onSubmit={handleSubmit}
           style={{
@@ -820,7 +913,7 @@ export default function AIChatClient() {
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
             onFocus={() => scrollToBottom('smooth', false)}
-            placeholder={`Message Nova...`}
+            placeholder={MODE_META[activeTab].placeholder}
             rows={1}
             data-lenis-prevent
             style={{

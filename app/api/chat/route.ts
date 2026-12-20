@@ -99,7 +99,7 @@ export async function POST(req: NextRequest) {
     const systemPrompt = SYSTEM_PROMPTS[activeTab as keyof typeof SYSTEM_PROMPTS] || SYSTEM_PROMPTS.General;
 
     const history = messages
-      .filter((msg: any) => msg.id && !msg.id.startsWith('init'))
+      .filter((msg: any) => msg.id && !msg.id.startsWith('init') && !msg.id.startsWith('mode-'))
       .map((msg: any) => ({
         role: msg.role === 'ai' ? 'assistant' : 'user',
         content: msg.content,

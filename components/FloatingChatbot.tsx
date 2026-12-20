@@ -547,7 +547,7 @@ export default function FloatingChatbot() {
             gap: '28px',
           }}
         >
-          {messages.map(msg => {
+          {messages.filter(m => !m.id.startsWith('mode-')).map(msg => {
             const isAi = msg.role === 'ai';
             const isHov = hoveredMsgId === msg.id;
 
