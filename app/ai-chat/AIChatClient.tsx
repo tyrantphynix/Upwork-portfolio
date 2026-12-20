@@ -2,7 +2,18 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react';
 import Link from 'next/link';
-import { FiSend, FiZap, FiRefreshCw, FiMessageSquare, FiSliders, FiCalendar, FiTarget, FiEdit, FiUser, FiChevronsRight, FiChevronsLeft } from 'react-icons/fi';
+import { FiSend, FiZap, FiRefreshCw, FiMessageSquare, FiSliders, FiCalendar, FiTarget, FiEdit, FiUser, FiChevronsRight, FiChevronsLeft, FiClock, FiTrash2, FiX } from 'react-icons/fi';
+
+interface ChatSession {
+  id: string;
+  title: string;
+  activeTab: 'General' | 'Task AI' | 'Smart Schedule' | 'Focus Mode';
+  messages: Message[];
+  updatedAt: string;
+}
+
+const SESSIONS_KEY = 'yawd_chat_sessions';
+const MAX_SESSIONS = 15;
 import ChatInquiryCard from '@/components/ChatInquiryCard';
 import { isInquiryIntent } from '@/config/knowledgeBase';
 
@@ -23,15 +34,21 @@ const parseInlineStyles = (text: string): React.ReactNode[] => {
     if (linkMatch) {
       const [, label, href] = linkMatch;
       const isInternal = href.startsWith('/');
+      const inlineLinkStyle: React.CSSProperties = {
+        color: '#38BDF8',
+        textDecoration: 'underline',
+        textUnderlineOffset: '3px',
+        fontWeight: 600,
+      };
       if (isInternal) {
         return (
-          <Link key={idx} href={href} className="chat-md-link">
+          <Link key={idx} href={href} className="chat-md-link" style={inlineLinkStyle}>
             {label}
           </Link>
         );
       }
       return (
-        <a key={idx} href={href} target="_blank" rel="noopener noreferrer" className="chat-md-link">
+        <a key={idx} href={href} target="_blank" rel="noopener noreferrer" className="chat-md-link" style={inlineLinkStyle}>
           {label} ↗
         </a>
       );
@@ -177,6 +194,9 @@ export default function AIChatClient() {
   const [canScrollRight, setCanScrollRight] = useState(false);
   const [isScrolling, setIsScrolling] = useState(false);
   const scrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const [sessions, setSessions] = useState<ChatSession[]>([]);
+  const [currentSessionId, setCurrentSessionId] = useState<string>(() => `session-${Date.now()}`);
+  const [historyOpen, setHistoryOpen] = useState(false);
 
   const checkTabsScroll = useCallback(() => {
     const el = tabsContainerRef.current;
@@ -255,8 +275,20 @@ export default function AIChatClient() {
     scrollToBottom('auto', false);
   }, [input]);
 
-  // Load chat history from localStorage on mount (client-side only)
+  // Load chat history & saved sessions from localStorage on mount (client-side only)
   useEffect(() => {
+    try {
+      const savedSessions = localStorage.getItem(SESSIONS_KEY);
+      if (savedSessions) {
+        const parsedSessions = JSON.parse(savedSessions);
+        if (Array.isArray(parsedSessions)) {
+          setSessions(parsedSessions);
+        }
+      }
+    } catch (e) {
+      console.error('Failed to parse saved chat sessions:', e);
+    }
+
     const saved = localStorage.getItem('portfolio_chat_history');
     if (saved) {
       try {
@@ -274,14 +306,36 @@ export default function AIChatClient() {
     }
   }, []);
 
-  // Save chat history to localStorage whenever messages change, or clear if empty reset
+  // Save active chat history & keep multi-chat sessions list synced in localStorage
   useEffect(() => {
+    const hasUserMsg = messages.some((m) => m.role === 'user');
     if (messages.length > 1 || (messages.length === 1 && !messages[0].id.startsWith('init'))) {
       localStorage.setItem('portfolio_chat_history', JSON.stringify(messages));
     } else if (messages.length === 1 && messages[0].id.startsWith('init')) {
       localStorage.removeItem('portfolio_chat_history');
     }
-  }, [messages]);
+
+    if (hasUserMsg) {
+      const firstUser = messages.find((m) => m.role === 'user');
+      const rawTitle = firstUser?.content.trim() || 'New conversation';
+      const title = rawTitle.length > 36 ? `${rawTitle.slice(0, 36)}…` : rawTitle;
+      const updatedSession: ChatSession = {
+        id: currentSessionId,
+        title,
+        activeTab,
+        messages,
+        updatedAt: new Date().toISOString(),
+      };
+      setSessions((prev) => {
+        const filtered = prev.filter((s) => s.id !== currentSessionId);
+        const next = [updatedSession, ...filtered].slice(0, MAX_SESSIONS);
+        try {
+          localStorage.setItem(SESSIONS_KEY, JSON.stringify(next));
+        } catch {}
+        return next;
+      });
+    }
+  }, [messages, activeTab, currentSessionId]);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Enter' && !e.shiftKey) {
@@ -387,6 +441,7 @@ export default function AIChatClient() {
   };
 
   const resetChat = () => {
+    setCurrentSessionId(`session-${Date.now()}`);
     let tabInitMessage = initialMessage;
     if (activeTab === 'Task AI') {
       tabInitMessage = {
@@ -597,6 +652,32 @@ export default function AIChatClient() {
     return <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>{elements}</div>;
   };
 
+  const loadSession = (session: ChatSession) => {
+    setCurrentSessionId(session.id);
+    setActiveTab(session.activeTab || 'General');
+    setMessages(
+      session.messages.map((m) => ({
+        ...m,
+        timestamp: new Date(m.timestamp),
+      }))
+    );
+    setHistoryOpen(false);
+  };
+
+  const deleteSession = (e: React.MouseEvent, sessionId: string) => {
+    e.stopPropagation();
+    setSessions((prev) => {
+      const next = prev.filter((s) => s.id !== sessionId);
+      try {
+        localStorage.setItem(SESSIONS_KEY, JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+    if (sessionId === currentSessionId) {
+      resetChat();
+    }
+  };
+
   return (
     <div
       className="ai-chat-container"
@@ -609,6 +690,7 @@ export default function AIChatClient() {
         flexDirection: 'column',
         gap: '16px',
         overflow: 'hidden',
+        position: 'relative',
       }}
     >
       {/* Horizontal Tabs header */}
@@ -686,37 +768,207 @@ export default function AIChatClient() {
           })}
         </div>
 
-        <button
-          onClick={resetChat}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+          <button
+            onClick={() => setHistoryOpen(true)}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              padding: '7px 12px',
+              borderRadius: '9999px',
+              border: '1px solid var(--border)',
+              background: 'transparent',
+              color: 'var(--text-secondary)',
+              fontSize: '0.82rem',
+              fontWeight: 500,
+              cursor: 'pointer',
+              whiteSpace: 'nowrap',
+              flexShrink: 0,
+              transition: 'all 0.2s ease',
+            }}
+            onMouseEnter={(e) => {
+              (e.currentTarget as HTMLElement).style.background = 'var(--bg-2)';
+              (e.currentTarget as HTMLElement).style.color = 'var(--text-primary)';
+            }}
+            onMouseLeave={(e) => {
+              (e.currentTarget as HTMLElement).style.background = 'transparent';
+              (e.currentTarget as HTMLElement).style.color = 'var(--text-secondary)';
+            }}
+          >
+            <FiClock size={13} />
+            <span>Chats{sessions.length > 0 ? ` (${sessions.length})` : ''}</span>
+          </button>
+
+          <button
+            onClick={resetChat}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              padding: '7px 14px',
+              borderRadius: '9999px',
+              border: '1px solid var(--border)',
+              background: 'transparent',
+              color: 'var(--text-secondary)',
+              fontSize: '0.82rem',
+              fontWeight: 500,
+              cursor: 'pointer',
+              whiteSpace: 'nowrap',
+              flexShrink: 0,
+              transition: 'all 0.2s ease',
+            }}
+            onMouseEnter={(e) => {
+              (e.currentTarget as HTMLElement).style.background = 'var(--bg-2)';
+              (e.currentTarget as HTMLElement).style.color = 'var(--text-primary)';
+            }}
+            onMouseLeave={(e) => {
+              (e.currentTarget as HTMLElement).style.background = 'transparent';
+              (e.currentTarget as HTMLElement).style.color = 'var(--text-secondary)';
+            }}
+          >
+            <FiEdit size={13} />
+            <span>New chat</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Collapsible Recent Chats Sidebar Drawer */}
+      {historyOpen && (
+        <div
+          onClick={() => setHistoryOpen(false)}
           style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '6px',
-            padding: '7px 14px',
-            borderRadius: '9999px',
-            border: '1px solid var(--border)',
-            background: 'transparent',
-            color: 'var(--text-secondary)',
-            fontSize: '0.82rem',
-            fontWeight: 500,
-            cursor: 'pointer',
-            whiteSpace: 'nowrap',
-            flexShrink: 0,
-            transition: 'all 0.2s ease',
-          }}
-          onMouseEnter={(e) => {
-            (e.currentTarget as HTMLElement).style.background = 'var(--bg-2)';
-            (e.currentTarget as HTMLElement).style.color = 'var(--text-primary)';
-          }}
-          onMouseLeave={(e) => {
-            (e.currentTarget as HTMLElement).style.background = 'transparent';
-            (e.currentTarget as HTMLElement).style.color = 'var(--text-secondary)';
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(0, 0, 0, 0.45)',
+            backdropFilter: 'blur(2px)',
+            zIndex: 1200,
+            display: 'flex',
+            justifyContent: 'flex-start',
           }}
         >
-          <FiEdit size={13} />
-          <span>New chat</span>
-        </button>
-      </div>
+          <aside
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: 'min(320px, 85vw)',
+              height: '100%',
+              background: 'var(--surface)',
+              borderRight: '1px solid var(--border)',
+              padding: '20px 16px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '14px',
+              boxShadow: '8px 0 32px rgba(0,0,0,0.3)',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <span style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--text-primary)' }}>
+                Recent Chats
+              </span>
+              <button
+                onClick={() => setHistoryOpen(false)}
+                aria-label="Close chats sidebar"
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  color: 'var(--text-secondary)',
+                  cursor: 'pointer',
+                  padding: '4px',
+                  display: 'flex',
+                }}
+              >
+                <FiX size={18} />
+              </button>
+            </div>
+
+            <button
+              onClick={() => {
+                resetChat();
+                setHistoryOpen(false);
+              }}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '8px',
+                padding: '9px 14px',
+                borderRadius: '10px',
+                border: '1px solid var(--border)',
+                background: 'var(--accent)',
+                color: '#FFFFFF',
+                fontSize: '0.84rem',
+                fontWeight: 600,
+                cursor: 'pointer',
+              }}
+            >
+              <FiEdit size={14} /> New Chat
+            </button>
+
+            <div style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+              {sessions.length === 0 ? (
+                <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', textAlign: 'center', marginTop: '24px' }}>
+                  Your past conversations will appear here automatically.
+                </p>
+              ) : (
+                sessions.map((session) => {
+                  const isCurrent = session.id === currentSessionId;
+                  return (
+                    <div
+                      key={session.id}
+                      onClick={() => loadSession(session)}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '8px',
+                        padding: '10px 12px',
+                        borderRadius: '10px',
+                        cursor: 'pointer',
+                        background: isCurrent ? 'var(--bg-2)' : 'transparent',
+                        border: isCurrent ? '1px solid var(--border-strong)' : '1px solid transparent',
+                        transition: 'background 0.15s ease',
+                      }}
+                    >
+                      <div style={{ minWidth: 0, flex: 1 }}>
+                        <div
+                          style={{
+                            fontSize: '0.83rem',
+                            fontWeight: 500,
+                            color: 'var(--text-primary)',
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis',
+                            whiteSpace: 'nowrap',
+                          }}
+                        >
+                          {session.title}
+                        </div>
+                        <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginTop: '2px' }}>
+                          {session.activeTab} · {new Date(session.updatedAt).toLocaleDateString()}
+                        </div>
+                      </div>
+                      <button
+                        onClick={(e) => deleteSession(e, session.id)}
+                        aria-label="Delete chat"
+                        style={{
+                          background: 'none',
+                          border: 'none',
+                          color: 'var(--text-muted)',
+                          cursor: 'pointer',
+                          padding: '4px',
+                          display: 'flex',
+                          flexShrink: 0,
+                        }}
+                      >
+                        <FiTrash2 size={14} />
+                      </button>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+          </aside>
+        </div>
+      )}
 
       {/* Message List Area */}
       <div

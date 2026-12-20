@@ -30,15 +30,21 @@ function parseInlineStyles(text: string): React.ReactNode[] {
     if (linkMatch) {
       const [, label, href] = linkMatch;
       const isInternal = href.startsWith('/');
+      const inlineLinkStyle: React.CSSProperties = {
+        color: '#38BDF8',
+        textDecoration: 'underline',
+        textUnderlineOffset: '3px',
+        fontWeight: 600,
+      };
       if (isInternal) {
         return (
-          <Link key={idx} href={href} className="chat-md-link">
+          <Link key={idx} href={href} className="chat-md-link" style={inlineLinkStyle}>
             {label}
           </Link>
         );
       }
       return (
-        <a key={idx} href={href} target="_blank" rel="noopener noreferrer" className="chat-md-link">
+        <a key={idx} href={href} target="_blank" rel="noopener noreferrer" className="chat-md-link" style={inlineLinkStyle}>
           {label} ↗
         </a>
       );
@@ -143,6 +149,8 @@ export default function FloatingChatbot() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [hoveredMsgId, setHoveredMsgId] = useState<string | null>(null);
   const [isScrolling, setIsScrolling] = useState(false);
+  const [showBubble, setShowBubble] = useState(false);
+  const [bubbleDismissed, setBubbleDismissed] = useState(false);
 
   /* ── Drag state ─────────────────────────────────────────────────── */
   const [isHovered, setIsHovered] = useState(false);
@@ -405,6 +413,47 @@ export default function FloatingChatbot() {
     return () => observer.disconnect();
   }, []);
 
+  // Check bubble dismissal + trigger after scrolling 40% or 8s
+  useEffect(() => {
+    if (typeof window === 'undefined' || pathname === '/ai-chat') return;
+    if (sessionStorage.getItem('yawd_nova_bubble_dismissed') === 'true') {
+      setBubbleDismissed(true);
+      return;
+    }
+
+    const reveal = () => setShowBubble(true);
+    const timer = setTimeout(reveal, 8000);
+    const onScroll = () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight > 0 && window.scrollY / docHeight >= 0.4) {
+        reveal();
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, [pathname]);
+
+  const dismissBubble = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setShowBubble(false);
+    setBubbleDismissed(true);
+    try {
+      sessionStorage.setItem('yawd_nova_bubble_dismissed', 'true');
+    } catch {}
+  };
+
+  const bubbleMessage =
+    pathname === '/services'
+      ? 'Not sure which service fits? Get a quick estimate!'
+      : pathname === '/projects'
+      ? 'Want something like YAU CRM or LeakAssure?'
+      : pathname === '/contact'
+      ? 'Prefer quick chat? Message Nova right here.'
+      : 'Need a website or app? Ask Nova →';
+
   /* Hide widget entirely when visiting dedicated /ai-chat page */
   if (pathname === '/ai-chat') {
     return null;
@@ -413,9 +462,61 @@ export default function FloatingChatbot() {
   /* ══════════════════════════════════════════════════════════════════ */
   return (
     <>
+      {/* ── Scroll/Page-Aware Greeting Bubble ───────────────────────── */}
+      {!isOpen && showBubble && !bubbleDismissed && (
+        <div
+          onClick={() => {
+            setIsOpen(true);
+            setShowBubble(false);
+          }}
+          className="floating-chatbot-bubble"
+          style={{
+            position: 'fixed',
+            bottom: '34px',
+            right: '92px',
+            zIndex: 9997,
+            maxWidth: '250px',
+            padding: '10px 14px',
+            borderRadius: '14px',
+            background: 'var(--surface)',
+            border: '1px solid var(--border-strong)',
+            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.25)',
+            color: 'var(--text-primary)',
+            fontSize: '0.8rem',
+            lineHeight: 1.4,
+            fontWeight: 500,
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            cursor: 'pointer',
+            animation: 'fc-fadeIn 0.35s ease both',
+          }}
+        >
+          <span>{bubbleMessage}</span>
+          <button
+            onClick={dismissBubble}
+            aria-label="Dismiss chat tip"
+            style={{
+              background: 'none',
+              border: 'none',
+              color: 'var(--text-muted)',
+              cursor: 'pointer',
+              padding: '2px',
+              display: 'flex',
+              flexShrink: 0,
+            }}
+          >
+            <FiX size={13} />
+          </button>
+        </div>
+      )}
+
       {/* ── Trigger Button ──────────────────────────────────────────── */}
       <button
-        onClick={() => setIsOpen(o => !o)}
+        onClick={() => {
+          setIsOpen(o => !o);
+          setShowBubble(false);
+        }}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         className="floating-chatbot-trigger"
@@ -423,8 +524,9 @@ export default function FloatingChatbot() {
         style={{
           position: 'fixed', bottom: '24px', right: '24px',
           width: '56px', height: '56px', borderRadius: '50%',
-          backgroundColor: '#111111', color: '#FFF', border: 'none',
-          boxShadow: isHovered ? '0 12px 35px rgba(0,0,0,0.3)' : '0 8px 28px rgba(0,0,0,0.22)',
+          backgroundColor: '#111111', color: '#FFF', border: '1px solid rgba(16, 229, 154, 0.4)',
+          boxShadow: isHovered ? '0 12px 35px rgba(0,180,255,0.35)' : '0 8px 28px rgba(0,0,0,0.22)',
+          animation: isOpen ? 'none' : 'fc-ring-pulse 3s ease-in-out infinite',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           cursor: 'pointer', zIndex: 9998,
           transition: 'all 0.3s cubic-bezier(0.25,1,0.5,1)',
@@ -823,6 +925,10 @@ export default function FloatingChatbot() {
           0%, 80%, 100% { opacity: 0.3; transform: scale(1); }
           40% { opacity: 1; transform: scale(1.3); }
         }
+        @keyframes fc-ring-pulse {
+          0%, 100% { box-shadow: 0 8px 28px rgba(0,0,0,0.22), 0 0 0 0 rgba(0,180,255,0.35); }
+          50% { box-shadow: 0 8px 28px rgba(0,0,0,0.22), 0 0 0 8px rgba(16,229,154,0); }
+        }
         .fc-scroll {
           scrollbar-width: thin;
           scrollbar-color: transparent transparent;
@@ -942,6 +1048,12 @@ export default function FloatingChatbot() {
             right: 16px !important;
             width: 50px !important;
             height: 50px !important;
+          }
+
+          .floating-chatbot-bubble {
+            bottom: 76px !important;
+            right: 16px !important;
+            max-width: calc(100vw - 32px) !important;
           }
         }
       `}</style>
