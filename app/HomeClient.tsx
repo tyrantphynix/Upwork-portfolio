@@ -1212,7 +1212,7 @@ export default function HomePage() {
                 pointerEvents: 'auto',
               }}
             >
-              <FiMessageSquare size={15} /> Talk to YAWD AI ⚡
+              <FiMessageSquare size={15} /> Talk to Nova ⚡
             </Link>
           </div>
         </div>

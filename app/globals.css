@@ -2417,3 +2417,33 @@ textarea:-webkit-autofill:focus {
   caret-color: var(--text-primary) !important;
   transition: background-color 9999s ease-in-out 0s;
 }
+
+/* ── Clickable Markdown Links inside Nova AI Chat ────────────────── */
+.chat-md-link {
+  color: #38BDF8 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+  text-decoration-thickness: 1.5px !important;
+  font-weight: 600 !important;
+  border-radius: 5px;
+  padding: 1px 4px;
+  margin: 0 -2px;
+  background: rgba(56, 189, 248, 0.10);
+  transition: background 0.18s ease, color 0.18s ease;
+  cursor: pointer;
+}
+
+.chat-md-link:hover {
+  background: rgba(56, 189, 248, 0.22);
+  color: #7DD3FC !important;
+}
+
+[data-theme='light'] .chat-md-link {
+  color: #0284C7 !important;
+  background: rgba(2, 132, 199, 0.08);
+}
+
+[data-theme='light'] .chat-md-link:hover {
+  background: rgba(2, 132, 199, 0.16);
+  color: #0369A1 !important;
+}

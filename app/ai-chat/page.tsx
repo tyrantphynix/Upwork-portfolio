@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import AIChatClient from './AIChatClient';
 
 export const metadata: Metadata = {
-  title: 'YAWD AI Assistant',
+  title: 'Nova — AI Assistant',
   description:
     'Chat with the YAWD Technologies AI assistant — ask about our website development, IT services in Gurgaon, projects, and pricing.',
   alternates: {

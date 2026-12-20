@@ -23,21 +23,16 @@ const parseInlineStyles = (text: string): React.ReactNode[] => {
     if (linkMatch) {
       const [, label, href] = linkMatch;
       const isInternal = href.startsWith('/');
-      const linkStyle: React.CSSProperties = {
-        color: 'var(--accent)',
-        textDecoration: 'underline',
-        fontWeight: 500,
-      };
       if (isInternal) {
         return (
-          <Link key={idx} href={href} style={linkStyle}>
+          <Link key={idx} href={href} className="chat-md-link">
             {label}
           </Link>
         );
       }
       return (
-        <a key={idx} href={href} target="_blank" rel="noopener noreferrer" style={linkStyle}>
-          {label}
+        <a key={idx} href={href} target="_blank" rel="noopener noreferrer" className="chat-md-link">
+          {label} ↗
         </a>
       );
     }
