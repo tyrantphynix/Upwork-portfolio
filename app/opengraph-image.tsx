@@ -67,7 +67,7 @@ export default function Image() {
           }}
         >
           <span>www.yawdtechnologies.com</span>
-          <span>help@yawdtechnologies.com • +91 96435 65156</span>
+          <span>hello@yawdtechnologies.com • +91 96435 65156</span>
         </div>
       </div>
     ),
