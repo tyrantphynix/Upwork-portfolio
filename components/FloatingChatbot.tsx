@@ -1,11 +1,14 @@
 'use client';
 
 import { useState, useRef, useEffect, useCallback } from 'react';
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   FiSend, FiZap, FiX, FiEdit, FiMaximize2, FiMinimize2,
   FiMessageSquare, FiUser, FiCopy, FiCheck,
 } from 'react-icons/fi';
+import ChatInquiryCard from '@/components/ChatInquiryCard';
+import { isInquiryIntent } from '@/config/knowledgeBase';
 
 /* ── Types ───────────────────────────────────────────────────────── */
 interface Message {
@@ -20,9 +23,31 @@ const HISTORY_KEY = 'portfolio_chat_history';
 
 /* ── Markdown Parser (mirrors AIChatClient) ──────────────────────── */
 function parseInlineStyles(text: string): React.ReactNode[] {
-  const regex = /(\*\*.*?\*\*|`.*?`)/g;
+  const regex = /(\[[^\]]+\]\([^)]+\)|\*\*.*?\*\*|`.*?`)/g;
   const parts = text.split(regex);
   return parts.map((part, idx) => {
+    const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (linkMatch) {
+      const [, label, href] = linkMatch;
+      const isInternal = href.startsWith('/');
+      const linkStyle: React.CSSProperties = {
+        color: 'var(--accent)',
+        textDecoration: 'underline',
+        fontWeight: 500,
+      };
+      if (isInternal) {
+        return (
+          <Link key={idx} href={href} style={linkStyle}>
+            {label}
+          </Link>
+        );
+      }
+      return (
+        <a key={idx} href={href} target="_blank" rel="noopener noreferrer" style={linkStyle}>
+          {label}
+        </a>
+      );
+    }
     if (part.startsWith('**') && part.endsWith('**'))
       return <strong key={idx} style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{part.slice(2, -2)}</strong>;
     if (part.startsWith('`') && part.endsWith('`'))
@@ -253,8 +278,22 @@ export default function FloatingChatbot() {
     const updated = [...messages, userMsg];
     setMessages(updated);
     setInput('');
-    setLoading(true);
     scrollToBottom('smooth', true);
+
+    if (isInquiryIntent(trimmed)) {
+      setMessages(prev => [
+        ...prev,
+        {
+          id: `inquiry-${Date.now()}`,
+          role: 'ai',
+          content: "I'd be happy to help you reach **YAWD Technologies**! Fill out this quick inquiry form right here and our team will reply within 24 hours:",
+          timestamp: new Date(),
+        },
+      ]);
+      return;
+    }
+
+    setLoading(true);
 
     try {
       const res = await fetch('/api/chat', {
@@ -587,6 +626,7 @@ export default function FloatingChatbot() {
                     lineHeight: 1.6,
                   }}>
                     {parseMarkdown(msg.content)}
+                    {msg.id.startsWith('inquiry-') && <ChatInquiryCard />}
                   </div>
 
                   {/* Copy button — AI bubbles */}

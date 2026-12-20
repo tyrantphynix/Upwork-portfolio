@@ -1,7 +1,10 @@
 'use client';
 
 import { useState, useRef, useEffect, useCallback } from 'react';
+import Link from 'next/link';
 import { FiSend, FiZap, FiRefreshCw, FiMessageSquare, FiSliders, FiCalendar, FiTarget, FiEdit, FiUser, FiChevronsRight, FiChevronsLeft } from 'react-icons/fi';
+import ChatInquiryCard from '@/components/ChatInquiryCard';
+import { isInquiryIntent } from '@/config/knowledgeBase';
 
 interface Message {
   id: string;
@@ -10,12 +13,34 @@ interface Message {
   timestamp: Date;
 }
 
-// Parses bold **text** and inline `code`
+// Parses bold **text**, inline `code`, and markdown [links](url)
 const parseInlineStyles = (text: string): React.ReactNode[] => {
-  const regex = /(\*\*.*?\*\*|`.*?`)/g;
+  const regex = /(\[[^\]]+\]\([^)]+\)|\*\*.*?\*\*|`.*?`)/g;
   const parts = text.split(regex);
 
   return parts.map((part, idx) => {
+    const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (linkMatch) {
+      const [, label, href] = linkMatch;
+      const isInternal = href.startsWith('/');
+      const linkStyle: React.CSSProperties = {
+        color: 'var(--accent)',
+        textDecoration: 'underline',
+        fontWeight: 500,
+      };
+      if (isInternal) {
+        return (
+          <Link key={idx} href={href} style={linkStyle}>
+            {label}
+          </Link>
+        );
+      }
+      return (
+        <a key={idx} href={href} target="_blank" rel="noopener noreferrer" style={linkStyle}>
+          {label}
+        </a>
+      );
+    }
     if (part.startsWith('**') && part.endsWith('**')) {
       return <strong key={idx} style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{part.slice(2, -2)}</strong>;
     }
@@ -284,6 +309,22 @@ export default function AIChatClient() {
 
     setMessages(updatedMessages);
     setInput('');
+
+    // Inline Quick Inquiry Form when visitor wants to send an inquiry / quote / book a call
+    if (activeTab === 'General' && isInquiryIntent(text.trim())) {
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `inquiry-${Date.now()}`,
+          role: 'ai',
+          content: "I'd be happy to help you reach **YAWD Technologies**! Fill out this quick inquiry form right here and our team will reply within 24 hours:",
+          timestamp: new Date(),
+        },
+      ]);
+      scrollToBottom('smooth', true);
+      return;
+    }
+
     setActiveRequests((prev) => prev + 1);
 
     try {
@@ -779,6 +820,7 @@ export default function AIChatClient() {
               }}
             >
               {msg.role === 'ai' ? renderMessageContent(msg.content) : msg.content}
+              {msg.id.startsWith('inquiry-') && <ChatInquiryCard />}
             </div>
 
             {/* User Avatar */}
