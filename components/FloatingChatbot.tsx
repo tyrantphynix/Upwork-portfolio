@@ -105,7 +105,7 @@ const SUGGESTED_PROMPTS = [
 const INITIAL_MESSAGE: Message = {
   id: 'init',
   role: 'ai',
-  content: "👋 Hi! I'm the YAWD Technologies AI assistant. I can tell you about our projects, services, tech stack, and how to get in touch. What would you like to know?",
+  content: "👋 Hi! I'm Nova, the AI assistant for YAWD Technologies. I can tell you about our projects, services, tech stack, and how to get in touch. What would you like to know?",
   timestamp: new Date(),
 };
 
@@ -264,11 +264,31 @@ export default function FloatingChatbot() {
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
-      const aiMsg: Message = { id: `ai-${Date.now()}`, role: 'ai', content: data.content, timestamp: new Date() };
+      const fullText: string = data.content || '';
+      const aiMsgId = `ai-${Date.now()}`;
+      const aiMsg: Message = { id: aiMsgId, role: 'ai', content: '', timestamp: new Date() };
+      setLoading(false);
       setMessages(prev => {
         const next = [...prev, aiMsg];
         if (!isOpen) setHasUnread(true);
         return next;
+      });
+
+      // Smooth letter-by-letter typewriter reveal
+      const chunkSize = fullText.length > 600 ? 6 : fullText.length > 250 ? 4 : 2;
+      let cursor = 0;
+      await new Promise<void>((resolve) => {
+        const timer = setInterval(() => {
+          cursor = Math.min(fullText.length, cursor + chunkSize);
+          const slice = fullText.slice(0, cursor);
+          setMessages(prev =>
+            prev.map(m => (m.id === aiMsgId ? { ...m, content: slice } : m))
+          );
+          if (cursor >= fullText.length) {
+            clearInterval(timer);
+            resolve();
+          }
+        }, 14);
       });
     } catch {
       setMessages(prev => [...prev, {
@@ -276,7 +296,6 @@ export default function FloatingChatbot() {
         content: '⚠️ Sorry, I encountered an error. Please try again later.',
         timestamp: new Date(),
       }]);
-    } finally {
       setLoading(false);
     }
   };
@@ -453,7 +472,7 @@ export default function FloatingChatbot() {
             </div>
             <div>
               <p style={{ margin: 0, fontSize: '0.92rem', fontWeight: 700, color: 'var(--text-primary)', lineHeight: 1.2 }}>
-                Ai Assistance
+                Nova
               </p>
               <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.3 }}>
                 YAWD Technologies · Online
@@ -461,7 +480,7 @@ export default function FloatingChatbot() {
             </div>
           </div>
 
-          {/* Right: 3 control buttons */}
+          {/* Right: 3 control buttons with instant custom tooltips */}
           <div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
             {[
               {
@@ -483,7 +502,9 @@ export default function FloatingChatbot() {
               <button
                 key={title}
                 onClick={action}
-                title={title}
+                aria-label={title}
+                data-tooltip={title}
+                className="fc-icon-btn"
                 style={{
                   background: 'none', border: 'none',
                   color: 'var(--text-secondary)',
@@ -492,6 +513,7 @@ export default function FloatingChatbot() {
                   borderRadius: '6px',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   transition: 'all 0.15s',
+                  position: 'relative',
                 }}
                 onMouseEnter={e => {
                   (e.currentTarget as HTMLButtonElement).style.backgroundColor = 'var(--bg-2)';
@@ -719,12 +741,12 @@ export default function FloatingChatbot() {
               id="floating-chat-input"
               name="floating-chat-message"
               autoComplete="off"
-              aria-label="Message YAWD AI"
+              aria-label="Message Nova"
               value={input}
               onChange={e => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
               disabled={loading}
-              placeholder="Message YAWD AI..."
+              placeholder="Message Nova..."
               rows={1}
               style={{
                 flex: 1, border: 'none', background: 'transparent', outline: 'none',
@@ -792,6 +814,36 @@ export default function FloatingChatbot() {
         .fc-send-btn:active:not(:disabled) { transform: scale(0.92); }
         .fc-send-btn svg { transition: transform 0.2s ease; }
         .fc-send-btn:hover:not(:disabled) svg { transform: translateY(-1px) translateX(1px) rotate(-8deg); }
+
+        /* ── Instant Custom Tooltips on Header Icon Buttons ── */
+        .fc-icon-btn::after {
+          content: attr(data-tooltip);
+          position: absolute;
+          top: calc(100% + 6px);
+          right: 0;
+          padding: 4px 8px;
+          border-radius: 6px;
+          background: var(--surface-2);
+          color: var(--text-primary);
+          border: 1px solid var(--border);
+          font-size: 0.7rem;
+          font-weight: 500;
+          line-height: 1.2;
+          white-space: nowrap;
+          box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+          opacity: 0;
+          transform: translateY(-3px);
+          pointer-events: none;
+          transition: opacity 0.12s ease, transform 0.12s ease;
+          transition-delay: 0s;
+          z-index: 20;
+        }
+        .fc-icon-btn:hover::after,
+        .fc-icon-btn:focus-visible::after {
+          opacity: 1;
+          transform: translateY(0);
+          transition-delay: 0.08s;
+        }
 
         /* ── Desktop Dim Backdrop (hidden on mobile) ── */
         .fc-desktop-backdrop {

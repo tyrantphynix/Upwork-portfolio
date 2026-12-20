@@ -132,7 +132,7 @@ const initialMessage: Message = {
   id: 'init',
   role: 'ai',
   content:
-    "👋 Hi! I'm the YAWD Technologies AI assistant. I can tell you about our projects, services, tech stack, and how to get in touch. What would you like to know?",
+    "👋 Hi! I'm Nova, the AI assistant for YAWD Technologies. I can tell you about our projects, services, tech stack, and how to get in touch. What would you like to know?",
   timestamp: new Date(),
 };
 
@@ -304,15 +304,34 @@ export default function AIChatClient() {
       }
 
       const data = await response.json();
-
+      const fullText: string = data.content || '';
+      const aiMsgId = Date.now().toString();
       const aiMsg: Message = {
-        id: Date.now().toString(),
+        id: aiMsgId,
         role: 'ai',
-        content: data.content,
+        content: '',
         timestamp: new Date(),
       };
 
+      setActiveRequests((prev) => Math.max(0, prev - 1));
       setMessages((prev) => [...prev, aiMsg]);
+
+      // Smooth letter-by-letter typewriter reveal
+      const chunkSize = fullText.length > 600 ? 6 : fullText.length > 250 ? 4 : 2;
+      let cursor = 0;
+      await new Promise<void>((resolve) => {
+        const timer = setInterval(() => {
+          cursor = Math.min(fullText.length, cursor + chunkSize);
+          const slice = fullText.slice(0, cursor);
+          setMessages((prev) =>
+            prev.map((m) => (m.id === aiMsgId ? { ...m, content: slice } : m))
+          );
+          if (cursor >= fullText.length) {
+            clearInterval(timer);
+            resolve();
+          }
+        }, 14);
+      });
     } catch (error: any) {
       console.error('Failed to get AI response:', error);
       const errorMsg: Message = {
@@ -322,7 +341,6 @@ export default function AIChatClient() {
         timestamp: new Date(),
       };
       setMessages((prev) => [...prev, errorMsg]);
-    } finally {
       setActiveRequests((prev) => Math.max(0, prev - 1));
     }
   };
@@ -568,7 +586,7 @@ export default function AIChatClient() {
                   padding: '7px 14px',
                   borderRadius: '9999px',
                   border: 'none',
-                  background: isActive ? '#111111' : 'transparent',
+                  background: isActive ? 'var(--accent)' : 'transparent',
                   color: isActive ? '#ffffff' : 'var(--text-secondary)',
                   fontWeight: 500,
                   fontSize: '0.82rem',
@@ -579,8 +597,8 @@ export default function AIChatClient() {
                 }}
                 onMouseEnter={(e) => {
                   if (!isActive) {
-                    (e.currentTarget as HTMLElement).style.background = 'rgba(0, 0, 0, 0.05)';
-                    (e.currentTarget as HTMLElement).style.color = '#111111';
+                    (e.currentTarget as HTMLElement).style.background = 'var(--bg-2)';
+                    (e.currentTarget as HTMLElement).style.color = 'var(--text-primary)';
                   }
                 }}
                 onMouseLeave={(e) => {
@@ -642,6 +660,8 @@ export default function AIChatClient() {
           gap: '28px',
           overflowY: 'auto',
           paddingBottom: '16px',
+          paddingRight: '18px',
+          paddingLeft: '4px',
         }}
       >
         {messages.map((msg) => (
@@ -795,12 +815,12 @@ export default function AIChatClient() {
             id="chat-input-message"
             name="chat-message"
             autoComplete="off"
-            aria-label="Message YAWD AI"
+            aria-label="Message Nova"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
             onFocus={() => scrollToBottom('smooth', false)}
-            placeholder={`Message YAWD AI...`}
+            placeholder={`Message Nova...`}
             rows={1}
             data-lenis-prevent
             style={{
@@ -851,7 +871,7 @@ export default function AIChatClient() {
             pointerEvents: 'auto',
           }}
         >
-          Chirag AI can make mistakes. Shift+Enter for new line.
+          Nova can make mistakes. Shift+Enter for new line.
         </div>
       </div>
 

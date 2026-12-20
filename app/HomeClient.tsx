@@ -1591,7 +1591,7 @@ export default function HomePage() {
                     color: 'var(--text-secondary)',
                   }}
                 >
-                  The custom AI assistant you see on this site? We built it with <strong>Gemini 2.5 Flash</strong>. That&apos;s not a demo—it&apos;s the product.
+                  The custom AI assistant you see on this site? We built it with <strong>enterprise-grade Gemini &amp; multi-model AI</strong>. That&apos;s not a demo—it&apos;s the product.
                 </p>
                 <div
                   style={{
