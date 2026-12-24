@@ -158,6 +158,7 @@ const parseMarkdown = (text: string): React.ReactNode => {
 
 const suggestedPrompts = [
   'What projects has YAWD built?',
+  'Tell me about Qu-med Disposable.',
   'What services do you offer?',
   'Tell me about YAU CRM.',
   'What tech stack do you use?',

@@ -24,6 +24,7 @@
 - **LeakAssure:** Full-stack SaaS platform for leak detection services with online booking, job tracking, affiliate commissions, and OAuth2 alerts.
 - **Hair Cabillo:** Modern beauty & hair care booking and e-commerce web application.
 - **ZeroBot:** AI assistant suite with streaming chat, repository search, and task automation.
+- **Qu-med Disposable (https://qumed.in/):** Modern React & Vite B2B medical device catalogue for an ISO 13485:2016 certified manufacturer in Gurugram, featuring scroll-driven 2D SVG syringe & fluid-tube animation, 26 SKUs (95 spec rows), 7 regulatory certificates, plant tour video, and Web3Forms bulk enquiry forms.
 
 ## Key Pages
 - Home: https://www.yawdtechnologies.com/

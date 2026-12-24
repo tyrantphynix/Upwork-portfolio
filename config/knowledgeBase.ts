@@ -5,9 +5,14 @@ export interface ProjectEntry {
   name: string;
   status: string;
   summary: string;
+  speciality?: string;
+  liveUrl?: string;
+  integrations?: string[];
+  highlights?: string[];
   features: string[];
   stack: string[];
   link: string;
+  faqs?: { q: string; a: string }[];
 }
 
 export const KNOWLEDGE_BASE = {
@@ -103,6 +108,64 @@ export const KNOWLEDGE_BASE = {
       stack: ['Next.js', 'TypeScript', 'Node.js', 'LLM APIs'],
       link: '/projects',
     },
+    {
+      id: 'qumed',
+      name: 'Qu-med Disposable',
+      status: 'In Production',
+      liveUrl: 'https://qumed.in/',
+      summary:
+        'A React & Vite B2B marketing website and digital product catalogue replacing Qu-med Disposable’s legacy WordPress site (qumed.in). Built for an ISO 13485:2016 certified sterile medical disposables manufacturer established in 2012 in Gurugram, Haryana.',
+      speciality:
+        'Scroll-driven 2D SVG medical syringe and full-page translucent fluid tube overlay terminating in a 3-way stopcock valve, aligned live to DOM coordinates via binary-search arc-length tracking with zero WebGL overhead in production.',
+      features: [
+        '5 client-side routes: Home, Products, About, Certificates, Contact',
+        'Scroll-reactive 2D vector medical syringe depressing plunger and draining cyan saline fluid in Hero',
+        'Desktop-only continuous SVG tubing overlay terminating in a 3-way stopcock valve',
+        '26 medical disposable SKUs across 5 filterable categories (Infusion, Anesthesia, Urology, Surgery Suction, Critical Care) with 95 spec rows',
+        'Portal-rendered ProductSpecModal with thumbnail galleries, mobile swipeable spec tables, Escape close, and bulk enquiry CTAs',
+        'Multi-angle carousels on QU-VAC SUC (4 angles) and QU-TUBI (3 angles) with 3D tilt hover',
+        '7 regulatory certificates (CE Marking, ISO 13485:2016, IQNET, GeM OEM, MSME Udyam, FDA Haryana, IEC)',
+        'Autoplaying looping plant tour video (plant-tour.mp4) and preserved legacy WordPress PDF catalogue path',
+        'Zero-flash inline dark splash + ECG heartbeat preloader with eager GPU decoding for 29 images',
+        'Web3Forms bulk enquiry form with honeypot botcheck and embedded Google Maps plant location',
+        'SEO suite: robots.txt, sitemap.xml, Open Graph, Twitter cards, canonical URL, MedicalBusiness JSON-LD schema',
+      ],
+      integrations: [
+        'Web3Forms API',
+        'Formspree (optional via env)',
+        'Google Maps Embed',
+        'Google Fonts (Sora, Inter, JetBrains Mono)',
+        'Google Search Console',
+      ],
+      highlights: [
+        '26 SKUs & 95 technical spec rows across 5 clinical categories with 31 local product images',
+        '7 regulatory compliance credentials surfaced (ISO 13485:2016, CE, IQNET, GeM OEM, MSME, FDA Haryana, IEC)',
+        'Zero-backend static SPA with 0ms inline splash and GPU-predecoded image warmup',
+        'Preserved legacy WordPress PDF catalogue URL (/wp-content/uploads/2024/05/QUMED_CATALOUGE.pdf)',
+        'Full mobile responsiveness: tube hides <= 768px, watermark syringe hero, stacked swipeable spec tables',
+      ],
+      stack: [
+        'React 19',
+        'React Router DOM 7',
+        'Vite 8',
+        'CSS Modules',
+        'GSAP 3 + ScrollTrigger',
+        'Custom 2D SVG Animation',
+        'Phosphor Icons React',
+        'react-parallax-tilt',
+      ],
+      link: '/projects#qumed',
+      faqs: [
+        {
+          q: 'Does Qu-med Disposable include e-commerce, payments, or an admin dashboard?',
+          a: 'No. It is a fast static B2B catalogue with no cart, login, or database; products and certificates live in structured JSON files and bulk enquiries route via Web3Forms.',
+        },
+        {
+          q: 'How is the syringe and fluid tube animation built?',
+          a: 'Using pure 2D SVG (MedicalSyringe2D + TubeOverlay + StopcockSvg) synchronized with scroll via binary-search arc-length mapping and ResizeObserver, achieving smooth 60fps with zero WebGL overhead.',
+        },
+      ],
+    },
   ] satisfies ProjectEntry[],
 };
 
@@ -133,7 +196,7 @@ Projects:
 ${KNOWLEDGE_BASE.projects
   .map(
     (p, i) =>
-      `${i + 1}. **${p.name}** (${p.status}): ${p.summary} Features: ${p.features.join('; ')}. Stack: ${p.stack.join(', ')}. Link: ${p.link}`
+      `${i + 1}. **${p.name}** (${p.status}${p.liveUrl ? `, Live: ${p.liveUrl}` : ''}): ${p.summary}${p.speciality ? ` Speciality: ${p.speciality}` : ''} Features: ${p.features.join('; ')}.${p.integrations?.length ? ` Integrations: ${p.integrations.join(', ')}.` : ''}${p.highlights?.length ? ` Highlights: ${p.highlights.join('; ')}.` : ''} Stack: ${p.stack.join(', ')}. Link: ${p.link}${p.faqs?.length ? ` Q&A: ${p.faqs.map((f) => `Q: ${f.q} A: ${f.a}`).join(' ')}` : ''}`
   )
   .join('\n')}
 `.trim();
@@ -153,8 +216,23 @@ const INSTANT_ANSWERS: Record<string, string> = {
 - **LeakAssure** *(Live)* — Complete SaaS platform for leak detection services with booking, tracking, and affiliate commissions. [View LeakAssure](/projects#leakassure)
 - **Hair Cabillo** *(In Development)* — Beauty & hair care booking + e-commerce web app with admin inventory. [View Hair Cabillo](/projects#hair-cabillo)
 - **ZeroBot** *(Active Development)* — Intelligent AI assistant suite with contextual search and task automation. [Explore Projects](/projects)
+- **Qu-med Disposable** *(In Production)* — B2B medical device catalogue for an ISO 13485 manufacturer in Gurugram with scroll-driven syringe/tube SVG storytelling, 26 SKUs & 7 certificates. [View Qu-med](/projects#qumed) · [qumed.in](https://qumed.in/)
 
 Ask me about any project if you'd like the full feature breakdown or tech stack!`,
+
+  'tell me about qu med disposable': `**Qu-med Disposable** *(In Production)* is a modern B2B medical device website & digital catalogue built for an ISO 13485:2016 certified manufacturer in Gurugram ([qumed.in](https://qumed.in/)):
+
+- **What Makes It Special:** Scroll-driven 2D SVG medical syringe depressing its plunger and draining cyan saline fluid into a full-page translucent tube ending at a 3-way stopcock valve (zero WebGL overhead).
+- **Catalogue:** **26 SKUs** & **95 technical spec rows** across 5 categories with interactive spec modals and multi-angle product carousels.
+- **Compliance:** **7 regulatory credentials** (CE Marking, ISO 13485:2016, IQNET, GeM OEM, MSME, FDA Haryana, IEC) + preserved legacy WordPress PDF catalogue URL.
+- **Integrations:** \`Web3Forms API\`, \`Google Maps Embed\`, \`Google Fonts\`, \`Google Search Console\`.
+- **Stack:** \`React 19\`, \`Vite 8\`, \`React Router 7\`, \`GSAP 3 + ScrollTrigger\`, \`CSS Modules\`, \`Custom 2D SVG\`.
+
+[View Qu-med on Projects](/projects#qumed) · [Visit qumed.in](https://qumed.in/) or ask me for deeper technical details!`,
+
+  'tell me about qumed': `**Qu-med Disposable** *(In Production)* is a modern B2B medical device website & digital catalogue built for an ISO 13485:2016 certified manufacturer in Gurugram ([qumed.in](https://qumed.in/)). It features a scroll-driven 2D SVG syringe & fluid-tube animation, **26 SKUs (95 spec rows)**, **7 regulatory certificates**, Web3Forms bulk enquiry forms, and MedicalBusiness SEO schema.
+
+[View Qu-med on Projects](/projects#qumed) · [Visit qumed.in](https://qumed.in/)`,
 
   'what services do you offer': `**YAWD Technologies** offers end-to-end IT & software engineering services from Sector 50, Gurugram (Gurgaon) and remotely worldwide:
 

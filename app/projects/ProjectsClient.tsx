@@ -20,6 +20,8 @@ import {
   FiMonitor,
   FiChevronLeft,
   FiChevronRight,
+  FiExternalLink,
+  FiZap,
 } from 'react-icons/fi';
 import ScrollReveal from '@/components/ScrollReveal';
 import { siteConfig } from '@/config/site';
@@ -28,7 +30,24 @@ gsap.registerPlugin(ScrollTrigger);
 
 const categories = ['All', 'Full-Stack', 'SaaS Platform', 'Web Application', 'AI Tools'];
 
-const projects = [
+interface ProjectItem {
+  id: string;
+  num: string;
+  name: string;
+  category: string;
+  tag: string;
+  images: string[];
+  metric: string;
+  description: string;
+  speciality?: string;
+  integrations?: string[];
+  liveUrl?: string;
+  features: string[];
+  stack: string[];
+  status: string;
+}
+
+const projects: ProjectItem[] = [
   {
     id: 'yau-crm',
     num: '01',
@@ -121,6 +140,38 @@ const projects = [
     stack: ['Next.js', 'TypeScript', 'OpenAI API', 'GSAP', 'Tailwind CSS'],
     status: 'Active Development',
   },
+  {
+    id: 'qumed',
+    num: '05',
+    name: 'Qu-med Disposable',
+    category: 'Web Application',
+    tag: 'Medical B2B Catalogue',
+    images: [
+      '/images/qumed_1.jpg',
+      '/images/qumed_2.jpg',
+      '/images/qumed_3.jpg',
+    ],
+    metric: '26 SKUs · 95 Spec Rows · 7 Certificates',
+    description:
+      'A modern React & Vite B2B website and digital product catalogue replacing Qu-med Disposable’s legacy WordPress site (qumed.in). Built for an ISO 13485:2016 certified sterile medical disposables manufacturer in Gurugram, featuring interactive spec modals, 7 regulatory credentials, a looping plant tour video, preserved PDF catalogue links, and MedicalBusiness JSON-LD SEO.',
+    speciality:
+      'Scroll-driven 2D SVG medical syringe & translucent fluid tube overlay synchronized to live DOM coordinates via binary-search arc-length tracking — ending in a 3-way stopcock valve with zero WebGL overhead.',
+    integrations: [
+      'Web3Forms API',
+      'Google Maps Embed',
+      'Google Fonts',
+      'Google Search Console',
+    ],
+    liveUrl: 'https://qumed.in/',
+    features: [
+      '26 medical disposable SKUs across 5 filterable categories with 95 spec table rows',
+      'Portal-rendered ProductSpecModal with mobile swipeable tables & multi-angle galleries',
+      '7 regulatory compliance credentials (ISO 13485:2016, CE, IQNET, GeM OEM, MSME, FDA, IEC)',
+      'Zero-flash dark splash + ECG preloader decoding 29 images & legacy PDF route preserved',
+    ],
+    stack: ['React 19', 'Vite 8', 'React Router 7', 'GSAP + ScrollTrigger', 'CSS Modules', 'Custom 2D SVG'],
+    status: 'In Production',
+  },
 ];
 
 const categoryIcons: Record<string, React.ComponentType<{ size?: number }>> = {
@@ -133,7 +184,7 @@ const categoryIcons: Record<string, React.ComponentType<{ size?: number }>> = {
 
 const projectStats = [
   {
-    value: '4',
+    value: '5',
     label: 'PRODUCTION CASE STUDIES',
     desc: 'End-to-End SaaS & Full-Stack Systems',
   },
@@ -625,7 +676,7 @@ export default function ProjectsClient() {
                       {/* Description */}
                       <p
                         style={{
-                          marginBottom: '24px',
+                          marginBottom: p.speciality ? '18px' : '24px',
                           lineHeight: 1.75,
                           fontSize: '0.95rem',
                           color: 'var(--text-secondary)',
@@ -633,6 +684,38 @@ export default function ProjectsClient() {
                       >
                         {p.description}
                       </p>
+
+                      {/* What Makes It Special */}
+                      {p.speciality && (
+                        <div
+                          style={{
+                            marginBottom: '22px',
+                            padding: '12px 16px',
+                            borderRadius: '12px',
+                            background: 'var(--surface)',
+                            border: '1px solid var(--border)',
+                            borderLeft: '3px solid var(--accent)',
+                            fontSize: '0.84rem',
+                            lineHeight: 1.6,
+                            color: 'var(--text-secondary)',
+                          }}
+                        >
+                          <div
+                            style={{
+                              fontFamily: 'var(--font-mono)',
+                              fontSize: '0.68rem',
+                              letterSpacing: '0.1em',
+                              textTransform: 'uppercase',
+                              color: 'var(--accent)',
+                              fontWeight: 700,
+                              marginBottom: '4px',
+                            }}
+                          >
+                            What Makes It Special
+                          </div>
+                          {p.speciality}
+                        </div>
+                      )}
 
                       {/* Key Features List */}
                       <div style={{ marginBottom: '28px' }}>
@@ -679,6 +762,42 @@ export default function ProjectsClient() {
                         </ul>
                       </div>
 
+                      {/* Integrations */}
+                      {p.integrations && p.integrations.length > 0 && (
+                        <div style={{ marginBottom: '20px' }}>
+                          <div
+                            style={{
+                              fontFamily: 'var(--font-mono)',
+                              fontSize: '0.68rem',
+                              letterSpacing: '0.12em',
+                              textTransform: 'uppercase',
+                              color: 'var(--text-muted)',
+                              marginBottom: '8px',
+                            }}
+                          >
+                            Integrations
+                          </div>
+                          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                            {p.integrations.map((intg) => (
+                              <span
+                                key={intg}
+                                style={{
+                                  padding: '3px 10px',
+                                  borderRadius: '9999px',
+                                  fontSize: '0.72rem',
+                                  fontFamily: 'var(--font-mono)',
+                                  background: 'rgba(56, 189, 248, 0.08)',
+                                  border: '1px solid rgba(56, 189, 248, 0.25)',
+                                  color: 'var(--text-primary)',
+                                }}
+                              >
+                                {intg}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
                       {/* Tech Stack Chips */}
                       <div
                         style={{
@@ -714,6 +833,24 @@ export default function ProjectsClient() {
                           id={`project-${p.id}-contact-cta`}
                         >
                           Discuss Project <FiArrowRight size={14} />
+                        </Link>
+                        {p.liveUrl && (
+                          <a
+                            href={p.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn btn-outline"
+                            id={`project-${p.id}-live-cta`}
+                          >
+                            Visit Live Site <FiExternalLink size={14} />
+                          </a>
+                        )}
+                        <Link
+                          href="/ai-chat"
+                          className="btn btn-outline"
+                          id={`project-${p.id}-nova-cta`}
+                        >
+                          <FiZap size={14} /> Ask Nova
                         </Link>
                       </div>
                     </div>

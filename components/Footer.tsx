@@ -20,6 +20,7 @@ const footerLinks = {
     { href: '/projects#yau-crm', label: 'YAU CRM' },
     { href: '/projects#leakassure', label: 'LeakAssure' },
     { href: '/projects#hair-cabillo', label: 'Hair Cabillo' },
+    { href: '/projects#qumed', label: 'Qu-med Disposable' },
   ],
   Legal: [
     { href: '/privacy', label: 'Privacy Policy' },
